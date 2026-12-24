@@ -1,0 +1,44 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x8027   # INIT
+0x815f   # gancho H.KEYI: el arranque (0x802B) copia "jp 815F" de 0x8024 a FD9A
+0xa174   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 0, 8, 9
+0xa175   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 1
+0xa179   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 2
+0xa17d   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 3
+0xa192   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 7
+0xa19e   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 5
+0xa1b3   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 4, 10, 12, 14
+0xa1c6   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 6
+0xa1fd   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 11
+0xa203   # tabla 0xA209, jp (ix) de 0x9D80: lo que hace el suelo de tipo 13
+0xa637   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 0
+0xa63a   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 1
+0xa687   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 9
+0xa76d   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 10
+0xa7e9   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 11
+0xa84b   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 12
+0xa89c   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 2
+0xa8a0   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 3
+0xa8dd   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 5
+0xa92a   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 4
+0xa9c0   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 6
+0xa9ff   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 8
+0xaa2c   # tabla 0xA61D, elegida en 0xA593: mueve y pinta el objeto de clase 7
+0xace9   # tabla 0xAD6B, push bc / ret en 0xACE4: efecto de sonido 1 + 0
+0xad06   # tabla 0xAD6B, push bc / ret en 0xACE4: efecto de sonido 1 + 1
+0xad1e   # tabla 0xAD6B, push bc / ret en 0xACE4: efecto de sonido 1 + 2
+0xad34   # tabla 0xAD6B, push bc / ret en 0xACE4: efecto de sonido 1 + 3
+0xad53   # tabla 0xAD6B, push bc / ret en 0xACE4: efecto de sonido 1 + 4
+0xb978   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 0
+0xb9e6   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 1
+0xba25   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 2
+0xba8b   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 3
+0xbaaa   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 12, 14
+0xbade   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 10
+0xbb04   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 11
+0xbb7d   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 13
+0xbbc7   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 5
+0xbbe1   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 8
+0xbbf8   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 9
+0xbc29   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 6
+0xbc56   # tabla 0x9113, jp (ix) de 0xB66F: pinta la sala de tipo 4, 7, 15

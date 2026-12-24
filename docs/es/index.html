@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitfall II - Lost Caverns - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Pitfall II - Lost Caverns">
+  <p class="claim">Veintisiete pisos de cavernas y ni una vida que perder. Aqu&iacute; est&aacute; <b>el mapa entero en una sola imagen</b> y <b>la partida perfecta: 199.000 puntos</b>, el m&aacute;ximo, en doce minutos y medio. Y sus secretos: <b>una rata que solo se deja coger por un lado</b>, <b>un globo que antes era un murci&eacute;lago</b> y un diamante al que se llega tir&aacute;ndose a un pozo.</p>
+  <p class="ficha">Activision - <b>(c) 1983, 1984</b> - editado por <b>Pony Canyon, 1985</b> - <b>16 KB</b> - <b>MSX</b> - Volcado <b>78079266...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un emulador nuestro, y las partidas est&aacute;n jugadas con las teclas.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="EL-MAPA.html">El mapa</a><a href="LOS-TESOROS.html">Los tesoros</a><a href="LOS-BICHOS.html">Los bichos</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="EL-SONIDO.html">El sonido</a><a href="LOS-TEXTOS.html">Los textos</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>530</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>48,9 %</b><span>del listado comentado</span></div><div class="cifra"><b>9.081</b><span>bytes de código</span></div><div class="cifra"><b>7.303</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: los controles, nadar, el globo y lo que cuesta morir.</li><li><a href="EL-MAPA.html">El mapa</a>: las cavernas enteras, con todo lo que hay.</li><li><a href="LOS-TESOROS.html">Los tesoros</a>: lo que vale cada uno, y la partida perfecta.</li><li><a href="LOS-BICHOS.html">Los bichos</a>: murci&eacute;lagos, c&oacute;ndores, escorpiones, ranas y anguilas.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: Harry, los tesoros y los suelos.</li><li><a href="EL-SONIDO.html">El sonido</a>: cuatro m&uacute;sicas, una de ellas un vals, y cinco efectos.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: lo que dice el t&iacute;tulo, y qui&eacute;n lo firma.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: la rata, el globo, los fallos y los otros volcados.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la ROM, una pantalla que corre sin poder y la memoria.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Activision, y la imagen del cartucho no se distribuye.</p></footer>

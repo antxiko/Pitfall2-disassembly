@@ -1,0 +1,2689 @@
+# Generado por work/une.py a partir de work/notas/
+L 0x8027 arranque  INIT. Tambien llega aqui STOP: todo desde cero, con el titulo
+L 0x8079 partida_nueva  Prepara la partida: letras, dibujos, variables y la primera pantalla
+L 0x815F interrupcion  H.KEYI, sesenta veces por segundo. Uno de cada dos avisos da paso a un cuadro del juego; la musica va en todos. Vuelve sin pasar por la BIOS
+L 0x818C cuadro  Un cuadro del juego, treinta por segundo: cambia de tabla de nombres, corre la pantalla si toca, choques, Harry y los cuatro objetos
+L 0x8237 espera_cuadro  Hasta el proximo aviso
+L 0x8240 corre_pantalla  Corre el mundo A cuartos de caracter: 40 hacia arriba, C0 hacia abajo. Al pasar de celda, entra un objeto nuevo
+L 0x829B titulo  La presentacion, solo al encender o con STOP; se va sola a los ocho segundos y medio, o con cualquier mando
+L 0x8359 cortina  Una columna de cada lado de la pantalla de juego, encima del titulo
+L 0x8420 teclas_especiales  STOP, ESC y RETURN, y apagar o encender la pantalla
+L 0x8475 en_pausa  Todo quieto y en silencio, hasta otro ESC. Aqui si corre la cuenta de no tocar nada
+L 0x8489 espera_vdp  Hasta el aviso de cuadro, leyendolo del VDP
+L 0x848F silencio  Los once registros del PSG a cero
+L 0x9B7C lee_mandos  Mando 1 y teclado juntos en L: 1 arriba, 2 derecha, 4 abajo, 8 izquierda, 40 salto recien apretado. En la demostracion se los inventa
+L 0x9BD6 espera_o_demo  Sin tocar nada tras el titulo: cuenta 125 pasos y empieza la demostracion
+L 0x9BEA mandos_de_la_demo  A la derecha; en la celda 2B, tambien abajo; en 2C, nada hasta coger un oro
+L 0x9C08 corta_la_demo  Un mando apretado: a jugar
+L 0x9C1F sin_tocar_nada  A = 0, un cuadro mas; si no, a cero. A los 32.768 apaga la pantalla
+L 0x9C41 harry  Un cuadro de Harry: mandos (o la fiesta del final), caidas, salto, escalera, agua, globo y andar
+L 0x9CEA pon_dibujo  A = paso: de frente a la derecha, el dibujo se sube a 3FA0; a la izquierda ya esta en los sprites
+L 0x9D29 colores_de_harry  Cabeza, cuerpo y piernas
+L 0x9D37 mueve_en_x  Suma el paso, mira los bordes de la pantalla y llama a lo que haga el suelo
+L 0x9D80 segun_el_suelo  Salta a la rutina del tipo de suelo
+L 0x9D82 quieto  Sin izquierda ni derecha
+L 0x9D95 borde_derecho  A la celda de la derecha, si no hay pared
+L 0x9DBE borde_izquierdo  A la celda de la izquierda, si no hay pared
+L 0x9DD9 cambia_de_columna  Harry y la pantalla entera pasan a la otra columna; pantalla apagada mientras se pinta
+L 0x9E05 rebota  Cayendo contra una pared: media vuelta
+L 0x9E10 harry_recortado  Al pasar por un hueco solo se ven las lineas que quedan fuera del suelo
+L 0x9E40 sube_dos_trozos  Un sprite: su mitad izquierda y su mitad derecha
+L 0x9E55 sube_trozo  C lineas del dibujo y el resto en blanco, hasta 16
+L 0x9EA1 nadar  En el agua: a tres puntos por paso, abajo bucea, y sube solo
+L 0x9FFF sale_por_la_escalera  En la ultima celda, arriba por el centro: a la escalera
+L 0xA030 pon_x  La X de los tres sprites de Harry
+L 0xA03A fuera_de_la_escalera  Ya no esta en la escalera
+L 0xA03F baja_de_la_escalera  Los pasos de salir de la escalera hacia un lado
+L 0xA077 escalera  Subir y bajar, y soltarse por los lados
+L 0xA0D7 tope_de_arriba  Sin otra escalera encima, no se sube mas
+L 0xA0ED tope_de_abajo  Sin otra escalera debajo, se baja al suelo
+L 0xA0FE coge_escalera  Arriba o abajo, en el centro de la pantalla: a la escalera
+L 0xA13D suelta_escalera  Izquierda o derecha a la altura del suelo: a salir de la escalera
+L 0xA174 suelo_entero  Suelo: nada
+L 0xA175 suelo_con_agujero  Agujero en el centro
+L 0xA179 suelo_con_escalera  Agujero con escalera
+L 0xA17D suelo_con_tres_huecos  Agujero con escalera y dos huecos mas
+L 0xA192 suelo_abierto  Sin suelo
+L 0xA194 cae  Empieza a caer
+L 0xA19E suelo_del_pozo  Sin suelo; mira si debajo sigue el pozo
+L 0xA1B3 al_agua  Se mete en el agua
+L 0xA1C6 suelo_con_repisa  Una repisa pegada a la pared; el resto, hueco
+L 0xA1E6 mira_agujero  Entre 70 y 7F, al agujero, salvo en la escalera
+L 0xA1FD agua_con_orilla_izquierda  Hasta 29, tierra
+L 0xA203 agua_con_orilla_derecha  Desde C5, tierra
+L 0xA227 caida  Un paso de caida, a dos puntos por cuadro
+L 0xA284 sube_o_baja  A pasos de dos puntos: Harry en la pantalla y en el piso; cerca de los bordes pide correr la pantalla
+L 0xA2E7 cuenta_la_caida  Quita 100 puntos por piso caido y corre la pantalla
+L 0xA33D salto  Un paso del salto, de 26
+L 0xA414 espeja_sprites  B dibujos de la VRAM, dados la vuelta
+L 0xA453 globo  Colgado del globo: sube solo; abajo no lo para
+L 0xA504 sube_el_globo  Un paso hacia arriba corriendo la pantalla
+L 0xA543 cuatro_objetos  Los objetos de las cuatro celdas a la vista
+L 0xA55D objeto_por_abajo  El objeto que entra por abajo
+L 0xA573 objeto_por_arriba  El objeto que entra por arriba
+L 0xA5AB mueve_objetos  Los cuatro objetos: cada uno, por su rutina
+L 0xA60E carga_y_salta  Los datos del objeto a los registros y a su rutina
+L 0xA637 sin_objeto  Nada
+L 0xA63A cruz  La cruz roja, quieta
+L 0xA64E altura_de_vuelo  El vaiven: A dibujo, de 0 a 7 puntos abajo y arriba
+L 0xA687 murcielago  De izquierda a derecha, dos puntos por cuadro; en la columna 4, dos pisos por debajo de Harry, es el globo
+L 0xA6E4 cambia_el_paso  Media vuelta
+L 0xA6EB entra_por  De donde sale, segun lo que haga Harry
+L 0xA706 sera_globo  En la columna 4, y a dos pisos: el globo
+L 0xA727 vuela_el_globo  El globo, antes de cogerlo
+L 0xA741 pinta_globo  Los tres sprites del globo
+L 0xA763 tres_x  La misma X para los tres
+L 0xA76D condor  Sube y baja 14 puntos mientras va de lado a lado
+L 0xA7D7 condor_entra  Por la derecha y hacia la izquierda: desde FE, o desde D0 si Harry esta en la mitad derecha
+L 0xA7E9 escorpion  Un punto por cuadro, hacia Harry si esta en su piso
+L 0xA846 escorpion_nuevo  Empieza en el centro
+L 0xA84B rana  Salta de un lado al otro del agujero, siempre igual
+L 0xA89C oro_izquierda  El oro, a la izquierda
+L 0xA8A0 oro_derecha  El oro, a la derecha
+L 0xA8DD quickclaw  El gato, si no se ha cogido
+L 0xA92A rata  La rata: empuja a Harry si le viene de frente
+L 0xA9C0 rhonda  Rhonda, si no se ha cogido
+L 0xA9FF anguila  Un punto por cuadro; blanca o negra al azar
+L 0xAA2C diamante  El diamante, si no se ha cogido
+L 0xAA5D carga_dibujo  El dibujo de DE a 3F20, si no estaba ya
+L 0xAA6F borra  B bytes de RAM a cero
+L 0xAA70 llena  B bytes de RAM con A
+L 0xAA8D choques  Si el VDP dice que dos sprites se tocan, a quien
+L 0xAB08 toca_objeto  Segun lo que sea: cruz, tesoro o bicho
+L 0xAB54 suma_tesoro  Sus puntos, el efecto y la melodia alegre
+L 0xAB78 muere  Lo toca un bicho
+L 0xAB8B vuelve_a_la_cruz  79 cuadros parado y de vuelta por el aire hasta la ultima cruz, nueve puntos por cuadro
+L 0xAC6E esta_cerca  Acarreo si Harry esta a menos de 16 puntos de un objeto
+L 0xACA2 busca_choque  El primero de los cuatro que esta cerca
+L 0xACB2 hay_globo  Z si alguno es el globo
+L 0xACC2 efectos  Un paso del efecto que suene
+L 0xACE9 fx_salto  Cuatro notas que suben
+L 0xAD06 fx_tesoro  Una nota que se apaga
+L 0xAD1E fx_globo  Ruido que se apaga
+L 0xAD34 fx_caida  Una nota grave que se apaga
+L 0xAD4A fin_del_efecto  En silencio
+L 0xAD53 fx_cruz  Una nota aguda que se apaga
+L 0xAD7D empieza_melodia  Las tres voces de la melodia, desde el principio
+L 0xAD9E empieza_voz  La primera nota de una voz
+L 0xADBF musica  En cada interrupcion: la melodia, el redoble y los efectos. Fuera de la partida, nada
+L 0xAE09 redoble  El acompanamiento de la voz C
+L 0xAEAE duracion  De los tres bits de la nota a tics
+L 0xAEC6 voz  Un tic de una voz
+L 0xAF39 pon_tono  El tono de la nota, al PSG
+L 0xAF61 pon_volumen  El volumen, al PSG
+L 0xAF71 al_psg  Los once registros, de la copia al PSG
+L 0xB283 carga_dos_fases  Letras y caracteres de las dos primeras alturas
+L 0xB2ED carga_otras_dos  Los de las otras dos
+L 0xB314 copia_fondos  Los caracteres de los fondos, al primer y segundo tercio
+L 0xB322 en_los_tres_tercios  La misma lista en los tres tercios
+L 0xB337 copia_vram  BC bytes de la VRAM (DE) a la VRAM (HL)
+L 0xB347 baja_dos_puntos  Los caracteres de los lados, dos lineas mas abajo
+L 0xB357 baja_un_caracter  Un caracter, repartido en dos
+L 0xB383 copia_corta  B bytes de VRAM a VRAM
+L 0xB392 lados_de_dos_fases  Los lados de las otras dos alturas
+L 0xB3EA pon_vram  A en la VRAM (HL)
+L 0xB3F0 lee_vram  A = la VRAM (HL)
+L 0xB3F6 pinta_pantalla  Las cuatro celdas a la vista, y lo que el corrimiento vaya a necesitar
+L 0xB459 adelanta_superficie  Los caracteres de la hierba para la altura que viene
+L 0xB47C sube_dos_listas  Una pareja de listas, segun la altura
+L 0xB4C4 fila_de_superficie  Los caracteres y colores de la superficie
+L 0xB4E0 sube_de_tabla  La lista C de la tabla de la superficie
+L 0xB4E3 sube_lista_c  La lista que diga la entrada C de HL
+L 0xB50E fondo_de_altura  Los caracteres de fondo de la altura actual
+L 0xB516 copia_fondo  Caracteres y colores de fondo, a otro tercio
+L 0xB52C copia_doble  Un tramo y su pareja de 80
+L 0xB52F copia_doble_bc  Lo mismo, BC bytes
+L 0xB544 escaleras  Los caracteres de la escalera, en las cuatro alturas
+L 0xB551 escalera_en_b  La escalera, en B
+L 0xB554 escalera_en_a  La escalera de la altura actual, en A
+L 0xB60C salta_fila  DE, a la fila siguiente de la lista
+L 0xB639 pinta_celda  La celda A, con lo que tiene encima, por la rutina de su tipo
+L 0xB671 tipo_de_celda  El byte del plano de la celda A
+L 0xB67D pinta_y_baja  Pinta la celda A y pasa a la de debajo
+L 0xB68A sitio_de_la_celda  HL = donde va en la tabla de nombres
+L 0xB71F lados  Las diez tiras de los lados: pared, tierra o nada
+L 0xB86E lado_con_rampa  Cinco caracteres y los de la rampa
+L 0xB875 lado_de_rampa  Los de la rampa
+L 0xB880 copia_lado  Los caracteres del lado y su color
+L 0xB8B5 color_del_lado  El color de los lados en un tercio
+L 0xB8D5 colores_de_rampa  Tierra y agua
+L 0xB8E0 dibujo_del_lado  El dibujo de los lados, en los dos tercios
+L 0xB8EB dibujo_en_tercio  En uno, si no lo tenia
+L 0xB90F suma_a_dibujos  Copia sumando C a los caracteres de dibujo
+L 0xB92C pared_a_la_izquierda  Acarreo si hay pared a la izquierda de la celda A
+L 0xB937 pared_a_la_derecha  Acarreo si hay pared a la derecha de la celda A
+L 0xB962 pinta_filas  Salta C filas y pinta B
+L 0xB978 celda_entera  Techo entero
+L 0xB9C2 celda_en_superficie  La fila de la superficie lleva otros caracteres
+L 0xB9E6 celda_con_agujero  Techo con agujero
+L 0xBA25 celda_con_escalera  Techo con agujero y escalera
+L 0xBA69 escalera_debajo  Los caracteres de la escalera, si no estan
+L 0xBA8B celda_tres_huecos  Techo con tres huecos y escalera
+L 0xBAAA celda_de_agua  Agua, y la salida de abajo
+L 0xBADE celda_de_catarata  El agua que cae
+L 0xBB04 celda_orilla_izquierda  Agua con tierra a la izquierda
+L 0xBB42 sprites_de_orilla  Los dos sprites de la orilla
+L 0xBB7D celda_orilla_derecha  Agua con tierra a la derecha
+L 0xBBC7 celda_abierta  Sin techo: el pozo
+L 0xBBE1 celda_bajo_agua  Tierra debajo del agua
+L 0xBBF8 celda_maciza  Tierra maciza
+L 0xBC0F color_de_tierra  El color de la tierra
+L 0xBC29 celda_con_repisa  Techo con repisa a un lado
+L 0xBC56 celda_sin_techo  Selva, cielo o el chorro
+L 0xBD14 escalera_de_arriba  Si la escalera sigue en la fila de arriba
+L 0xBD2D olas  Las dos filas de olas y sus colores
+L 0xBDDC tercio_de_la_celda  H = la pagina de los colores del tercio donde cae HL
+L 0xBDEB prepara_vdp  SCREEN 2 a cero y los demas registros
+L 0xBDFC apaga_pantalla  R#1 = 82, R#0 = 02, y silencio
+L 0xBE0B registros_2_a_7  Los registros del 2 al 7
+L 0xBE23 vram_a_ram  BC bytes de la VRAM (DE) a la RAM (HL)
+L 0xBE33 ram_a_vram  BC bytes de la memoria (HL) a la VRAM (DE)
+L 0xBE43 letras_de_la_bios  Las 96 letras del ordenador, a la VRAM
+L 0xBE4E llena_vram  DE bytes de la VRAM desde HL, con A
+L 0xBE62 pinta_puntos  Los puntos en las dos tablas de nombres
+L 0xBE70 pinta_seis_cifras  Seis cifras en HL, sin ceros delante
+L 0xBE8F suma_puntos  Suma C miles (dos cifras BCD)
+L 0xBEAE suma_cifra  Suma C a una cifra
+L 0xBEBA quita_puntos  Quita B centenas y C unidades; no baja de cero
+L 0xBED4 quita_cifra_y_cero  Quita C, y lo que se lleve de la siguiente
+L 0xBED9 quita_cifra  Quita C a una cifra
+L 0xBEFE descomprime  La lista de DE a la VRAM HL
+L 0xBF00 descomprime_con_c  Lo mismo, con C encima de cada byte
+L 0xBF02 descomprime_b_listas  B listas seguidas. Codigos: 00-7F bytes tal cual, 80-F8 repite, F9 salta, FA trozo opcional, FB y FE llaman, FC adelanta, FD vuelve, FF fin
+L 0xBF98 una_lista_a_ram  Una lista a la RAM HL
+L 0xBF9A listas_a_ram  B listas a la RAM HL
+L 0xBF9C una_lista_a_ram_con_c  Una lista a la RAM, con C encima
+L 0xBFC3 apunta_vram  La VRAM lista para escribir en HL
+L 0xBFD0 apunta_lectura  La VRAM lista para leer en HL; tambien pone un registro: H = 80 + n, L = valor
+L 0xBFD9 pon_registro  C al registro B del VDP
+C 0x8028 la pila, debajo del area de la BIOS
+C 0x802B "jp interrupcion", tres bytes
+C 0x802E H.KEYI: antes de que la BIOS toque el VDP
+C 0x8036 VRAM a cero y pantalla apagada
+C 0x8039 los registros de repuesto, en orden
+C 0x803A el acarreo tambien queda a cero
+C 0x803C B = 15 listas, C = nada que sumar
+C 0x803F los dibujos de Harry y de los bichos
+C 0x8042 desde el dibujo 4
+C 0x8048 24 dibujos: Harry y el oro miran a la izquierda
+C 0x804D los mismos 24, en su sitio
+C 0x8053 otros seis
+C 0x8055 se dan la vuelta en su sitio
+C 0x805E y ocho mas: el condor, la anguila, el escorpion y la rana
+C 0x8060 los de la derecha se quedan
+C 0x8063 los de la izquierda, 20 dibujos mas alla
+C 0x8069 Harry quieto, en la escalera y en el aire, mirando a la derecha
+C 0x806C a la RAM: se recortan al pasar por los huecos
+C 0x806F dos dibujos
+C 0x8074 empieza por el titulo
+C 0x8076 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0x8079 aqui se vuelve al cortar la demostracion
+C 0x807F un hueco de la RAM
+C 0x8082 las cifras de la BIOS
+C 0x8085 diez letras de ocho bytes
+C 0x808A a E14F
+C 0x808D esto pisa las cifras: por eso se guardan antes
+C 0x8092 las cifras pasan a los caracteres 35 a 3E
+C 0x8098 sus colores
+C 0x809B 80 bytes
+C 0x809E azul claro sobre transparente
+C 0x80A3 toda la RAM del juego
+C 0x80A6 0 son 256
+C 0x80AB y otros 224: hasta E1E0 sin tocar los dibujos de Harry
+C 0x80B2 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0x80B5 no la lee nadie
+C 0x80B8 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0x80BB el estado del VDP; con el bit 7, toca un cuadro del juego
+C 0x80BE los 4.000 puntos con que se empieza
+C 0x80C3 siete menos de volumen
+C 0x80C5 lo que se baja el volumen de la melodia
+C 0x80C8 la primera cruz, la de la salida
+C 0x80CA la ultima cruz tocada
+C 0x80D0 las olas, hacia delante
+C 0x80D2 el sentido de las olas
+C 0x80D5 el dibujo de las olas, de 0 a 10
+C 0x80D8 la segunda fila del plano
+C 0x80DA la celda de arriba de la pantalla
+C 0x80DD Harry pisa la celda 18
+C 0x80DF la celda cuyo suelo pisa
+C 0x80E2 tres filas de la primera celda
+C 0x80E4 filas que se ven de la primera celda, de 1 a 7
+C 0x80E7 en el suelo
+C 0x80E9 la altura dentro del piso; en 38 pisa el suelo
+C 0x80EC se pinta en 1C00 mientras se ve 1800
+C 0x80EE la tabla de nombres en la que toca pintar: 18 o 1C
+C 0x80F4 los colores de "Activision"
+C 0x80FD en las dos tablas de nombres
+C 0x8103 en 1800
+C 0x810C y en 1C00
+C 0x810F y sus dibujos
+C 0x8118 los sprites fijos
+C 0x8121 32 bytes: ocho sprites
+C 0x8123 y Harry, de pie
+C 0x8129 y otros 16
+C 0x812B un cuadro sin que se vea
+C 0x8131 los sprites
+C 0x8134 1B00
+C 0x8137 31 sprites
+C 0x813D la pantalla en 1C00
+C 0x8140 si es el arranque, el titulo
+C 0x8143 y ahora las dos alturas que el titulo tapaba
+C 0x8149 no la lee nadie
+C 0x814E el paso de las piernas
+C 0x8151 la melodia alegre
+C 0x8153 la melodia; con el bit 7, ya sonando
+C 0x8156 registro 1 = E2: encendida, con interrupcion y sprites de 16
+C 0x815F leerlo calla el aviso
+C 0x8162 cuenta de interrupciones
+C 0x8166 cuenta de interrupciones
+C 0x8169 en los impares
+C 0x816B uno de cada dos avisos
+C 0x816D si no, fuera el bit 7: no toca cuadro
+C 0x816F el estado del VDP; con el bit 7, toca un cuadro del juego
+C 0x8172 el estado del VDP; el bit 5, dos sprites se tocan
+C 0x8175 siempre, los sesenta
+C 0x817B la vuelta a la BIOS se tira
+C 0x8180 AF, BC, DE y HL del programa
+C 0x8184 los dos juegos de registros que guardo la BIOS
+C 0x8186 y los otros
+C 0x818A interrupciones otra vez
+C 0x818B y al programa, sin pasar por la BIOS
+C 0x818F registro 2
+C 0x8191 la tabla que se acaba de pintar
+C 0x8195 1C entre 4 es 07, y 18 es 06
+C 0x819B la otra, para el cuadro que viene
+C 0x819F se ensena
+C 0x81A2 los sprites
+C 0x81A8 31 sprites
+C 0x81AE lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0x81B2 nada que correr
+C 0x81B5 la Y de Harry
+C 0x81B8 Harry ya esta bajo?
+C 0x81BE corriendo hacia abajo
+C 0x81C1 ya no hace falta
+C 0x81C2 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0x81C8 el sentido
+C 0x81CA 40 u C0
+C 0x81CC al reves que Harry
+C 0x81CF Harry, dos puntos en contra para no moverse del sitio
+C 0x81D3 40: hacia arriba
+C 0x81D5 o el mismo sentido, hacia abajo
+C 0x81D8 la Y de Harry
+C 0x81DC la Y de Harry
+C 0x81DF la Y del cuerpo
+C 0x81E4 la Y de las piernas
+C 0x81E8 los objetos y el fondo, con ella
+C 0x81EB filas que se ven de la primera celda, de 1 a 7
+C 0x81EE con tres filas de la primera, justas, se deja de correr
+C 0x81F2 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0x81F8 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0x81FB el globo fuera
+C 0x8203 y la orilla y el chorro
+C 0x8205 la Y de la orilla de arriba
+C 0x820B el fondo
+C 0x820E los sprites del cuadro que se ve ya han chocado
+C 0x8217 lo que queda de la parada al morir
+C 0x821B parado al morir, los bichos tampoco se mueven
+C 0x821D cuadros de juego
+C 0x8221 cuadros de juego
+C 0x8224 el vaiven de los que vuelan, de 0 a 2F
+C 0x8228 48 pasos
+C 0x822D el vaiven de los que vuelan, de 0 a 2F
+C 0x8230 cuadros, tambien durante la parada
+C 0x8234 cuadros, tambien durante la parada
+C 0x8237 el estado del VDP; con el bit 7, toca un cuadro del juego
+C 0x823B el bit 7 lo pone la interrupcion
+C 0x8243 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0x8246 40 sube el mundo un cuarto de caracter; C0 lo baja
+C 0x8247 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0x824B de los dos bits altos, puntos
+C 0x824E lo mismo en puntos: 0, 2, 4 o 6
+C 0x8252 una fila entera
+C 0x8258 solo si iba hacia abajo
+C 0x825B filas que se ven de la primera celda, de 1 a 7
+C 0x825E una fila menos
+C 0x825F filas que se ven de la primera celda, de 1 a 7
+C 0x8262 se ha ido la celda de arriba
+C 0x8266 filas que se ven de la primera celda, de 1 a 7
+C 0x8269 la celda de arriba de la pantalla
+C 0x826C la de debajo pasa a ser la primera
+C 0x826E la celda de arriba de la pantalla
+C 0x8272 y por abajo entra otro objeto
+C 0x8275 los de quien llama
+C 0x8279 solo si iba hacia arriba
+C 0x827D filas que se ven de la primera celda, de 1 a 7
+C 0x8280 una fila mas
+C 0x8283 filas que se ven de la primera celda, de 1 a 7
+C 0x8288 entra una celda por arriba
+C 0x828A filas que se ven de la primera celda, de 1 a 7
+C 0x828D la celda de arriba de la pantalla
+C 0x8292 la celda de arriba de la pantalla
+C 0x8296 con su objeto
+C 0x829B modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0x829E solo en el arranque
+C 0x82A1 las letras, en los tres tercios
+C 0x82AA del primer tercio al segundo
+C 0x82B6 y al tercero
+C 0x82B9 blanco sobre transparente
+C 0x82BC 45 letras
+C 0x82C1 primer tercio
+C 0x82CC segundo, con el logotipo
+C 0x82D7 tercero
+C 0x82DA en 1800 y con 80 encima de cada letra
+C 0x82E5 "Activision", tambien arriba
+C 0x82EB la A de colores, en el primer tercio
+C 0x82F4 y en el segundo
+C 0x82FD sus colores
+C 0x8300 los sprites del titulo
+C 0x8306 dos sprites y el fin
+C 0x8309 registro 1 = C2: encendida y sin interrupcion
+C 0x830F 512 avisos: ocho segundos y medio
+C 0x8313 un mando lo corta
+C 0x831B lo ha cortado
+C 0x831D espera al VDP
+C 0x8320 un aviso menos
+C 0x8324 otro aviso
+C 0x8326 dieciseis columnas por lado
+C 0x8328 E134 se aprovecha aqui de contador de columnas
+C 0x832B la columna
+C 0x832F una mas
+C 0x8332 hasta juntarse en el centro
+C 0x8337 al llegar al logotipo, su sprite se quita
+C 0x833D a 1B00
+C 0x8340 los mismos sprites, sin el primero
+C 0x8346 nueve bytes
+C 0x834E una pareja de columnas por aviso
+C 0x8353 titulo hecho: a esperar una partida
+C 0x8355 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0x8359 la pantalla del juego
+C 0x835C 24 filas
+C 0x835F la columna, por la izquierda
+C 0x8362 un caracter de 1C00
+C 0x8366 la misma, en la tabla de 1800
+C 0x836B a 1800, que es lo que se ve
+C 0x8370 y por la derecha
+C 0x8373 la columna de la derecha, 1F menos C
+C 0x8375 el del otro lado
+C 0x8379 tambien a 1800
+C 0x837E tambien a 1800
+C 0x8385 fila siguiente
+C 0x8420 fila 7 del teclado
+C 0x8422 por el puerto C del 8255
+C 0x8424 las ocho teclas de la fila
+C 0x8426 a 1, las apretadas
+C 0x8427 apretadas, a 1
+C 0x8428 la fila 7 del teclado, como estaba
+C 0x842C y que antes no lo estuvieran
+C 0x842D H = recien apretadas
+C 0x842F la fila 7 del teclado, como estaba
+C 0x8432 nada nuevo
+C 0x8434 STOP
+C 0x8438 nada interrumpe el arranque
+C 0x8439 de cero
+C 0x843C ESC
+C 0x8440 bit 0 pausa, bit 1 sin musica
+C 0x8445 bit 0 pausa, bit 1 sin musica
+C 0x8448 con lo recien apretado basta
+C 0x844A RETURN
+C 0x844E bit 0 pausa, bit 1 sin musica
+C 0x8453 bit 0 pausa, bit 1 sin musica
+C 0x8456 se ha tocado algo
+C 0x845B a cero, pantalla encendida
+C 0x845F bit 6: encendida
+C 0x8463 o apagada
+C 0x8465 registro 1
+C 0x8467 bit 0 pausa, bit 1 sin musica
+C 0x846A en pausa?
+C 0x846E con interrupcion
+C 0x8470 A2 mas el bit 6
+C 0x8472 y sigue el cuadro
+C 0x8475 sin interrupcion
+C 0x8477 82 mas el bit 6
+C 0x8479 sin interrupcion, se para todo
+C 0x847C el PSG a cero
+C 0x847F espera un aviso
+C 0x8482 un cuadro mas sin tocar nada
+C 0x8489 el bit 7 del estado
+C 0x848C se repite hasta que salta
+C 0x848F copia del PSG: tono A, bajo
+C 0x8494 once registros
+C 0x9B7C registro 15 del PSG
+C 0x9B80 mando 1, y el KANA apagado
+C 0x9B84 el registro 14, donde se lee el mando
+C 0x9B8A apretado, a 1
+C 0x9B8E de indice
+C 0x9B90 los botones
+C 0x9B91 las cuatro direcciones
+C 0x9B95 para el mando vale la cifra alta
+C 0x9B96 a la cifra baja
+C 0x9B9A los botones, a los bits 6 y 7
+C 0x9B9D los botones quedan en 6 y 7
+C 0x9B9F fila 8 del teclado: flechas, SPACE y HOME
+C 0x9BA5 apretadas, a 1
+C 0x9BA6 SPACE al bit 6 y HOME al 7
+C 0x9BA7 H, para luego
+C 0x9BA9 junto con los botones
+C 0x9BAB de los bits 4 a 7
+C 0x9BB0 las flechas, de indice
+C 0x9BB4 D = las flechas tal cual, para saber si se toca algo
+C 0x9BB5 la cifra baja, para el teclado
+C 0x9BB6 mando y teclado a la vez
+C 0x9BBA H = las flechas, L = las direcciones
+C 0x9BBB los botones, como estaban
+C 0x9BBE el boton solo cuenta al apretarlo
+C 0x9BC0 el 1; el 2 y HOME se leen, pero no hacen nada
+C 0x9BC5 los botones, como estaban
+C 0x9BC8 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0x9BCB jugando o con el titulo, ya esta
+C 0x9BCD en esos dos modos no hace falta mas
+C 0x9BCF nada apretado?
+C 0x9BD0 salta siempre: las dos que siguen no se ejecutan
+C 0x9BD2 un resto: contaria los cuadros sin tocar nada tambien en la partida
+C 0x9BD6 algo apretado?
+C 0x9BDA ya en la demostracion?
+C 0x9BDE cuadros de juego
+C 0x9BE1 cada cuatro cuadros
+C 0x9BE4 al llegar a 80, la demostracion
+C 0x9BE6 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0x9BE9 aun no toca
+C 0x9BEA nada
+C 0x9BEC el estado de Harry, un bit por cosa
+C 0x9BEF cayendo, no aprieta nada
+C 0x9BF2 la celda cuyo suelo pisa
+C 0x9BF5 la celda de la catarata
+C 0x9BF7 en el agua: que salga sola
+C 0x9BF8 tesoros cogidos: oro y rata
+C 0x9BFE con un oro ya cogido, siempre a la derecha
+C 0x9BFF la celda cuyo suelo pisa
+C 0x9C02 si no, hasta la celda del agujero con escalera
+C 0x9C05 hacia la derecha y abajo
+C 0x9C07 L = derecha y abajo
+C 0x9C0D en la espera: se empieza la partida que hay en pantalla
+C 0x9C0E modo 0
+C 0x9C11 a jugar con lo que hay
+C 0x9C12 registro 1 = 82: apagada
+C 0x9C19 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0x9C1C desde la demostracion, otra partida
+C 0x9C20 algo apretado: a cero
+C 0x9C23 cuadros sin tocar nada
+C 0x9C26 32.768 cuadros?
+C 0x9C28 un cuadro mas
+C 0x9C2C distinto de cero: la pantalla se apaga
+C 0x9C31 cuadros sin tocar nada
+C 0x9C37 encendida
+C 0x9C3A cuadros sin tocar nada
+C 0x9C3D cuadros sin tocar nada, byte alto
+C 0x9C40 encendida y a cero
+C 0x9C41 los tres que hay que rescatar: Quickclaw, Rhonda y el diamante
+C 0x9C44 tres
+C 0x9C48 falta uno: sigue el juego
+C 0x9C4D los tres: la fiesta, sin mandos
+C 0x9C4F el estado de Harry, un bit por cosa
+C 0x9C52 en el aire, que acabe el salto
+C 0x9C56 saltos de la fiesta del final
+C 0x9C59 32 saltos
+C 0x9C5B y quieto para siempre
+C 0x9C5E saltos de la fiesta del final
+C 0x9C61 aprieta el salto
+C 0x9C63 uno a cada lado
+C 0x9C65 a la derecha
+C 0x9C69 o a la izquierda
+C 0x9C6B hacia donde mira y a que paso: 2, FE...
+C 0x9C6E el paso en X que lleva
+C 0x9C71 el paso, y a moverse
+C 0x9C73 la cuenta para apagar la pantalla
+C 0x9C79 L = los mandos
+C 0x9C7C el estado de Harry, un bit por cosa
+C 0x9C7F H = el estado, para todo el cuadro
+C 0x9C80 muerto?
+C 0x9C83 cuantos pisos cae
+C 0x9C86 cayendo?
+C 0x9C89 la celda cuyo suelo pisa
+C 0x9C8C el plano, donde pisa
+C 0x9C8D que hay en esa celda
+C 0x9C90 sin el objeto
+C 0x9C92 el tipo del suelo que pisa
+C 0x9C96 una fila menos: el techo
+C 0x9C98 que hay en esa celda
+C 0x9C9B el tipo del techo que tiene
+C 0x9C9E hacia donde mira y a que paso: 2, FE...
+C 0x9CA2 la rata va empujando a Harry
+C 0x9CA5 empujado por la rata no manda el
+C 0x9CA8 salta?
+C 0x9CAA en el salto tampoco se cambia de paso
+C 0x9CAC en el agua?
+C 0x9CAF en la escalera?
+C 0x9CB2 solo vale mientras cae
+C 0x9CB3 ha saltado al pozo desde una repisa
+C 0x9CB7 dos puntos a la izquierda
+C 0x9CB9 izquierda o derecha?
+C 0x9CBB ni izquierda ni derecha
+C 0x9CBE a la izquierda?
+C 0x9CC2 o dos a la derecha
+C 0x9CC4 cae?
+C 0x9CC6 cayendo no se cambia de sentido
+C 0x9CC9 en el globo?
+C 0x9CCE si salta, no vuelve aqui
+C 0x9CD1 la pose de quieto
+C 0x9CD3 cae?
+C 0x9CD7 cuadros de juego
+C 0x9CDA las piernas, un cuadro si y otro no
+C 0x9CDE el paso de las piernas
+C 0x9CE2 cinco pasos
+C 0x9CE7 el paso de las piernas
+C 0x9CEC en la escalera o por el agujero?
+C 0x9CF0 la altura dentro del piso; en 38 pisa el suelo
+C 0x9CF3 con medio cuerpo dentro del suelo
+C 0x9CF9 a la izquierda los dibujos ya estan en la VRAM
+C 0x9CFF donde esta cada dibujo
+C 0x9D02 dos bytes por dibujo
+C 0x9D04 dos veces: palabras
+C 0x9D06 DE = el dibujo
+C 0x9D09 el dibujo F4 y los dos que siguen
+C 0x9D0C los tres sprites seguidos
+C 0x9D11 cabeza F4, cuerpo F8 y piernas FC
+C 0x9D15 doce por paso
+C 0x9D17 el doble mas
+C 0x9D19 por tres: doce
+C 0x9D1A desde el dibujo 4
+C 0x9D1C dibujo de la cabeza
+C 0x9D1F los tres van seguidos
+C 0x9D21 dibujo del cuerpo
+C 0x9D26 dibujo de las piernas
+C 0x9D29 amarillo claro: cara y manos
+C 0x9D2B color de la cabeza
+C 0x9D2E verde: las piernas
+C 0x9D2F color de las piernas
+C 0x9D32 azul oscuro: el cuerpo
+C 0x9D34 color del cuerpo
+C 0x9D37 la X de Harry
+C 0x9D3A el paso
+C 0x9D3B se sale por la derecha?
+C 0x9D3F o por la izquierda?
+C 0x9D46 en el globo?
+C 0x9D49 colgado, el globo va con el
+C 0x9D51 el estado de Harry, un bit por cosa
+C 0x9D54 cayendo, saltando, nadando o muerto, el suelo da igual
+C 0x9D57 hacia donde mira y a que paso: 2, FE...
+C 0x9D5C la rutina de lo que pisa
+C 0x9D5F la celda cuyo suelo pisa
+C 0x9D62 que hay en esa celda
+C 0x9D68 dos bytes por tipo
+C 0x9D6B la direccion de la rutina
+C 0x9D6F HL = la rutina
+C 0x9D70 D = X, E = Y
+C 0x9D74 IX = la rutina
+C 0x9D77 HL vuelve a ser el estado y los mandos
+C 0x9D78 para que vuelva aqui
+C 0x9D7B el suelo ha podido cambiar el estado
+C 0x9D7C el estado de Harry, un bit por cosa
+C 0x9D82 hacia donde mira y a que paso: 2, FE...
+C 0x9D85 mira a donde miraba, sin moverse
+C 0x9D88 en el globo?
+C 0x9D90 quieto
+C 0x9D96 la celda cuyo suelo pisa
+C 0x9D99 el lago de debajo de la catarata
+C 0x9D9D la altura dentro del piso; en 38 pisa el suelo
+C 0x9DA0 por arriba, hasta donde hay orilla
+C 0x9DA4 como si estuviera en la 22, que no tiene pared
+C 0x9DA6 las paredes son las del techo del piso
+C 0x9DA8 acarreo si hay pared
+C 0x9DAC una columna mas, y X = 9
+C 0x9DAF muerto, atraviesa las paredes
+C 0x9DB3 cae?
+C 0x9DB7 sin pared, pasa
+C 0x9DB9 con pared, no se mueve
+C 0x9DBF la celda cuyo suelo pisa
+C 0x9DC2 la fila de encima
+C 0x9DC4 acarreo si hay pared
+C 0x9DC8 una columna menos, y X = E7
+C 0x9DCB muerto, atraviesa las paredes
+C 0x9DCF cae?
+C 0x9DD5 el globo no cambia de columna
+C 0x9DD9 la celda de arriba de la pantalla
+C 0x9DDC las otras cinco cifras no cambian
+C 0x9DDD la columna, sin salir de la fila
+C 0x9DE0 la columna nueva
+C 0x9DE2 la fila
+C 0x9DE5 la pantalla se va con el
+C 0x9DE8 la celda cuyo suelo pisa
+C 0x9DEE la celda cuyo suelo pisa
+C 0x9DF1 la X nueva
+C 0x9DF3 los cuatro objetos nuevos
+C 0x9DF7 la rata va empujando a Harry
+C 0x9DFB registro 1 = A2: apagada mientras se pinta la columna nueva
+C 0x9DFE por si el juego la muestra a medias
+C 0x9E06 el paso, al reves
+C 0x9E0A ya va hacia el otro lado
+C 0x9E12 a la izquierda, de pie
+C 0x9E15 dibujo impar o par
+C 0x9E17 60 bytes por postura
+C 0x9E1F mirando a la derecha, los otros dos
+C 0x9E23 el dibujo
+C 0x9E24 B y C = lo que se ve de cada trozo a esta altura
+C 0x9E27 el alto, de par en par
+C 0x9E29 B, los dos primeros trozos
+C 0x9E2B C, el tercero
+C 0x9E2C el dibujo F4
+C 0x9E2F listo para escribir
+C 0x9E33 cabeza
+C 0x9E36 cuerpo, lo mismo
+C 0x9E39 piernas
+C 0x9E3D y a poner los numeros de dibujo
+C 0x9E42 lineas de la mitad derecha
+C 0x9E45 lineas de la izquierda
+C 0x9E46 la cifra alta
+C 0x9E4D la mitad izquierda
+C 0x9E50 y la derecha
+C 0x9E56 16 lineas por trozo
+C 0x9E59 de este no se ve nada
+C 0x9E5C los que se ven
+C 0x9E5D de la RAM al dibujo
+C 0x9E61 se acabo lo que habia
+C 0x9E65 las 16: hecho
+C 0x9E68 las que quedan
+C 0x9E69 lo que queda de 16
+C 0x9E6E no queda nada por saltar
+C 0x9E70 lo que tapa el suelo, en blanco
+C 0x9E71 un byte en blanco
+C 0x9E77 hasta completar los 16
+C 0x9E79 y luego, el dibujo
+C 0x9E7A vuelve con lo que habia que pintar
+C 0x9EA1 nada?
+C 0x9EA4 entrando en el agua (positivo) o saliendo (negativo)
+C 0x9EA8 ya fuera, subiendo a la orilla
+C 0x9EAD cayendo dentro
+C 0x9EB0 cuadros de juego
+C 0x9EB5 las teclas, uno de cada cuadro cuadros
+C 0x9EBB quieto a los lados?
+C 0x9EBD tres puntos a la izquierda
+C 0x9EBF hacia la izquierda
+C 0x9EC3 o a la derecha
+C 0x9EC7 hacia donde mira y a que paso: 2, FE...
+C 0x9ECA lo hondo que bucea
+C 0x9ECE ya buceando
+C 0x9ED0 abajo?
+C 0x9ED3 no: a flotar
+C 0x9ED6 sube
+C 0x9ED8 abajo?
+C 0x9EDE baja mientras se aprieta
+C 0x9EDF la celda cuyo suelo pisa
+C 0x9EE2 en el lago hondo se baja a la fila siguiente
+C 0x9EE6 la altura dentro del piso; en 38 pisa el suelo
+C 0x9EE9 en los demas, hasta el fondo
+C 0x9EEF en el fondo, ni sube ni baja
+C 0x9EF4 cuanto ha bajado; a cero, flota otra vez
+C 0x9EF5 lo hondo que bucea
+C 0x9EF9 un paso de dos puntos
+C 0x9EFE el vaiven del agua
+C 0x9F02 diez pasos de vaiven
+C 0x9F07 el vaiven en el agua
+C 0x9F0A en el primero y en el sexto, quieto
+C 0x9F10 cuatro hacia abajo
+C 0x9F14 y cuatro hacia arriba
+C 0x9F16 sube o baja
+C 0x9F19 la celda cuyo suelo pisa
+C 0x9F1C la ultima celda, con su escalera
+C 0x9F21 el tipo del techo que tiene
+C 0x9F25 el techo es una orilla? (B o D)
+C 0x9F2B a que lado
+C 0x9F2D la izquierda, en 30
+C 0x9F31 la derecha, en C0
+C 0x9F33 la X de Harry
+C 0x9F36 cerca, de cuatro en cuatro
+C 0x9F38 aun no ha llegado a ella
+C 0x9F3E B a la izquierda, D a la derecha
+C 0x9F40 nadando hacia ella
+C 0x9F43 la mitad del paso
+C 0x9F45 saliendo del agua
+C 0x9F47 entrando en el agua (positivo) o saliendo (negativo)
+C 0x9F4A la celda cuyo suelo pisa
+C 0x9F4D la catarata empuja siempre hacia abajo
+C 0x9F51 si ya cae, se deja
+C 0x9F55 catorce pasos hacia abajo
+C 0x9F57 entrando en el agua (positivo) o saliendo (negativo)
+C 0x9F5B el paso de las piernas
+C 0x9F5F cuadros de juego
+C 0x9F62 una brazada cada cuatro cuadros
+C 0x9F68 cuatro cuerpos
+C 0x9F6D el paso de las piernas
+C 0x9F70 mirando a la izquierda?
+C 0x9F78 los cuerpos a la derecha
+C 0x9F7B dos bytes por dibujo
+C 0x9F7F el dibujo F8
+C 0x9F83 el cuerpo
+C 0x9F86 las piernas, cada cuatro cuadros
+C 0x9F89 cuadros de juego
+C 0x9F93 las piernas
+C 0x9F96 la cabeza
+C 0x9F9C la cabeza
+C 0x9FA1 la vuelta a harry se tira
+C 0x9FA2 los tres numeros, desde F4
+C 0x9FA7 cuatro por dibujo
+C 0x9FA8 desde el dibujo 68
+C 0x9FAA dibujo del cuerpo
+C 0x9FAD la cabeza ya esta
+C 0x9FAF dibujo de la cabeza
+C 0x9FB2 cuadros de juego
+C 0x9FB7 solo las piernas se cambian
+C 0x9FBF el dibujo FC
+C 0x9FC3 las piernas
+C 0x9FCE entrando, dos puntos abajo
+C 0x9FD0 un paso hacia abajo
+C 0x9FD3 la altura dentro del piso; en 38 pisa el suelo
+C 0x9FD6 a media altura, a nadar
+C 0x9FDB ya flota
+C 0x9FDE lo hondo que bucea
+C 0x9FE1 el vaiven en el agua
+C 0x9FE6 la vuelta a harry se tira
+C 0x9FEA la altura dentro del piso; en 38 pisa el suelo
+C 0x9FED llega a la orilla?
+C 0x9FF1 dos puntos arriba
+C 0x9FF3 un paso hacia arriba
+C 0x9FFA ya no nada
+C 0x9FFF arriba
+C 0xA004 sin ir a los lados
+C 0xA009 la X de Harry
+C 0xA00C por el centro, de 70 a 87
+C 0xA00E a la izquierda del 70, no
+C 0xA011 ni desde el 88
+C 0xA016 lo que le falta para el techo
+C 0xA01B a pasos de dos
+C 0xA01D un tiron
+C 0xA020 ya no nada
+C 0xA022 y a la escalera del piso de encima
+C 0xA027 que hay en esa celda
+C 0xA02A el tipo del techo que tiene
+C 0xA02D y ya cuelga de la escalera
+C 0xA030 la X de Harry
+C 0xA033 la X del cuerpo
+C 0xA036 la X de las piernas
+C 0xA03A suelta la escalera
+C 0xA03F los pasos que faltan
+C 0xA042 la X de Harry
+C 0xA046 hacia donde mira y a que paso: 2, FE...
+C 0xA04A un cuadro si y otro no
+C 0xA050 dos o tres puntos por paso
+C 0xA055 a la derecha, sumando
+C 0xA057 a la izquierda, restando
+C 0xA059 suma o resta
+C 0xA05F arriba o abajo, segun el peldano que dejo
+C 0xA063 abajo
+C 0xA067 dos puntos
+C 0xA06A un paso menos
+C 0xA06D no quedan: suelta
+C 0xA06F sigue saliendo
+C 0xA073 quieto
+C 0xA077 en la escalera?
+C 0xA079 no esta en la escalera
+C 0xA07E el peldano; con el bit 7, saliendo de la escalera
+C 0xA084 saliendo hacia un lado
+C 0xA086 cuadros de juego
+C 0xA089 un peldano cada cuatro cuadros
+C 0xA08D arriba?
+C 0xA091 hacia arriba
+C 0xA092 abajo?
+C 0xA096 o hacia abajo
+C 0xA098 el ultimo peldano antes de otro piso
+C 0xA09D el primero del suelo
+C 0xA0A2 desde el 9 se puede soltar
+C 0xA0A7 el peldano nuevo
+C 0xA0AA del 1 se pasa al 14
+C 0xA0B0 y del 14 al 1
+C 0xA0B2 el peldano; con el bit 7, saliendo de la escalera
+C 0xA0B8 cuatro puntos por peldano
+C 0xA0BA arriba o abajo, segun B
+C 0xA0BD la altura dentro del piso; en 38 pisa el suelo
+C 0xA0C0 la cabeza en el techo?
+C 0xA0C4 como si fuera hacia arriba
+C 0xA0C9 si no puede seguir, quieto
+C 0xA0CF el dibujo de la escalera
+C 0xA0D3 la vuelta a harry se tira
+C 0xA0D7 la celda cuyo suelo pisa
+C 0xA0DA dos filas menos: el techo de encima
+C 0xA0DC que hay en esa celda
+C 0xA0DF tipo 2 o 3: hay otra escalera
+C 0xA0E5 bajando no importa
+C 0xA0E8 no sigue
+C 0xA0EA la escalera acaba aqui: ni apretando
+C 0xA0ED el tipo del suelo que pisa
+C 0xA0F0 el suelo que pisa: sigue la escalera?
+C 0xA0F7 bajando?
+C 0xA0FB pie en el suelo
+C 0xA0FF arriba o abajo?
+C 0xA103 la X de Harry
+C 0xA106 solo por el centro, de 68 a 87
+C 0xA108 a la izquierda de 68, no
+C 0xA10B desde 88, tampoco
+C 0xA10C abajo?
+C 0xA10E hacia donde mira y a que paso: 2, FE...
+C 0xA112 peldano 14 y dibujo 5
+C 0xA115 dos pasos hacia abajo
+C 0xA117 el tipo del suelo que pisa
+C 0xA11C hacia arriba, uno, y mirando a la izquierda
+C 0xA11F peldano 11 y dibujo 6
+C 0xA122 el tipo del techo que tiene
+C 0xA127 tipo 2 o 3: con escalera
+C 0xA129 sin escalera
+C 0xA12B el tiron
+C 0xA12E centrado
+C 0xA134 el peldano por el que empieza
+C 0xA137 en la escalera
+C 0xA13A a poner el dibujo
+C 0xA13E hay que ir de lado
+C 0xA141 no aprieta a los lados
+C 0xA143 y no arriba ni abajo
+C 0xA146 aprieta arriba o abajo
+C 0xA148 desde el 9: dos bytes por peldano
+C 0xA155 cuantos pasos, y de cuantos puntos
+C 0xA159 hacia donde mira al salir
+C 0xA15B derecha?
+C 0xA161 hacia donde mira y a que paso: 2, FE...
+C 0xA175 si esta en el centro, cae
+C 0xA179 si esta en el centro, cae
+C 0xA17E nadando o en el globo, no
+C 0xA185 el hueco de la izquierda, de 4A a 56
+C 0xA187 a la izquierda del hueco
+C 0xA18A a la derecha del segundo
+C 0xA18B y el de la derecha, de 9A a A6
+C 0xA18D dentro del segundo
+C 0xA191 entre los dos
+C 0xA192 al caer, deja de nadar
+C 0xA194 colgado del globo no se cae
+C 0xA198 no la lee nadie
+C 0xA19B cae
+C 0xA19E la celda cuyo suelo pisa
+C 0xA1A1 el suelo del piso de debajo
+C 0xA1A3 que hay en esa celda
+C 0xA1A6 tipos 5 y 6: el pozo sigue
+C 0xA1AB en el pozo, conserva el impulso
+C 0xA1AD si no, no hace falta apretar para llegar
+C 0xA1AE ha saltado al pozo desde una repisa
+C 0xA1B4 nadando o en el globo, no
+C 0xA1B7 nada
+C 0xA1B9 doce pasos de entrada
+C 0xA1BB entrando en el agua (positivo) o saliendo (negativo)
+C 0xA1BF el vaiven en el agua
+C 0xA1C2 lo hondo que bucea
+C 0xA1CA la altura dentro del piso; en 38 pisa el suelo
+C 0xA1CD de pie en el suelo?
+C 0xA1D1 la celda cuyo suelo pisa
+C 0xA1D6 la repisa esta en el lado de la pared
+C 0xA1DC a la derecha, desde C6
+C 0xA1E1 a la izquierda, hasta 28
+C 0xA1E7 nadando o en el globo, no
+C 0xA1EA en la escalera?
+C 0xA1ED la X
+C 0xA1EE por debajo de 70, suelo
+C 0xA1F1 y desde 80, tambien
+C 0xA1F5 no lo lee nadie
+C 0xA1F8 cae
+C 0xA1FA por el agujero
+C 0xA1FD hasta 29, tierra
+C 0xA1FF mas a la derecha, agua
+C 0xA203 desde C5, tierra
+C 0xA205 mas a la izquierda, agua
+C 0xA227 cae?
+C 0xA22A ha saltado al pozo desde una repisa
+C 0xA22E D = si salto al pozo desde una repisa
+C 0xA22F entonces sigue el impulso, sin mandos
+C 0xA231 el tipo del suelo que pisa
+C 0xA234 en el piso de tres huecos
+C 0xA238 cuadros de juego
+C 0xA23B solo una vez de cada 64 cuadros
+C 0xA23D izquierda y derecha valen
+C 0xA241 si no, cayendo no hay mandos
+C 0xA244 la altura dentro del piso; en 38 pisa el suelo
+C 0xA247 a dos puntos del suelo
+C 0xA24B ya no cae
+C 0xA24D ya no va por el agujero
+C 0xA24F un piso del pozo, con repisa
+C 0xA252 el 6
+C 0xA256 si salto al pozo apretando, esta caida no se apunta: no cuesta
+C 0xA25A ha caido un piso
+C 0xA25C cae varios pisos
+C 0xA25E pisos que lleva cayendo
+C 0xA261 dos puntos abajo
+C 0xA263 sube_o_baja con A = 1
+C 0xA267 cayendo sin mas, ya esta
+C 0xA269 hacia donde mira y a que paso: 2, FE...
+C 0xA26D por el pozo, de lado: uno y dos puntos, por turnos
+C 0xA273 hacia donde mira
+C 0xA277 hacia la izquierda
+C 0xA27B el paso en X que lleva
+C 0xA27E la pose del aire
+C 0xA280 la vuelta a harry se tira
+C 0xA287 de pasos a puntos
+C 0xA289 la Y de Harry
+C 0xA28C la Y nueva
+C 0xA28D la Y de Harry
+C 0xA290 la Y del cuerpo
+C 0xA293 las piernas, 16 mas abajo
+C 0xA295 la Y de las piernas
+C 0xA299 el estado de Harry, un bit por cosa
+C 0xA29C muerto, se corre siempre
+C 0xA2A0 la celda de arriba de la pantalla
+C 0xA2A3 la pantalla mas honda no baja mas
+C 0xA2A7 el tipo del suelo que pisa
+C 0xA2AA sobre la tierra maciza, tampoco
+C 0xA2AF demasiado abajo en la pantalla
+C 0xA2B1 que corra hacia arriba
+C 0xA2B7 demasiado arriba
+C 0xA2BC se correra en los cuadros que siguen
+C 0xA2BF la altura dentro del piso; en 38 pisa el suelo
+C 0xA2C2 la altura en el piso
+C 0xA2C8 56 puntos por piso
+C 0xA2CC lo que pasa, al de debajo
+C 0xA2CF la celda cuyo suelo pisa
+C 0xA2D2 una fila mas
+C 0xA2D4 la celda cuyo suelo pisa
+C 0xA2D8 la altura dentro del piso; en 38 pisa el suelo
+C 0xA2DD 56 puntos mas, y el piso de encima
+C 0xA2E0 la celda cuyo suelo pisa
+C 0xA2E3 una fila menos
+C 0xA2E8 cayendo aun, o nadando
+C 0xA2EC ni ha empezado a caer
+C 0xA2EF la celda cuyo suelo pisa
+C 0xA2F4 en la columna 4, la del pozo, no cuesta
+C 0xA2F8 pisos que lleva cayendo
+C 0xA2FC seis pasos por piso
+C 0xA300 pisos que lleva cayendo
+C 0xA303 en el segundo, el ruido
+C 0xA30A el ruido de la caida
+C 0xA30E impares y pares, un cuarto cada vez
+C 0xA30F 80 o 0
+C 0xA311 mas 40: la pantalla sube
+C 0xA318 100 puntos menos
+C 0xA323 pisos que lleva cayendo
+C 0xA327 no ha caido ningun piso
+C 0xA32B ni ha corrido la pantalla
+C 0xA32F si es impar, un cuarto en contra para cuadrarla
+C 0xA333 un cuarto hacia abajo
+C 0xA337 pisos que lleva cayendo
+C 0xA33A ya no cae varios pisos
+C 0xA33D el paso del salto, de 0 a 25
+C 0xA340 salta?
+C 0xA344 recien apretado
+C 0xA347 el tipo del suelo que pisa
+C 0xA34A en el pozo con repisa
+C 0xA34E el ruido del salto, y la marca de saltar al pozo
+C 0xA353 al caer seguira de lado
+C 0xA356 salta
+C 0xA359 en el cuarto paso
+C 0xA35D si salto parado
+C 0xA35E solo si va derecho
+C 0xA364 y ahora aprieta a un lado, sale andando
+C 0xA366 a la izquierda
+C 0xA36C a la derecha
+C 0xA36F y con ese paso sale
+C 0xA373 un paso mas
+C 0xA374 la celda cuyo suelo pisa
+C 0xA377 el tercio de la pantalla de la fila de arriba
+C 0xA37A en la columna 4
+C 0xA380 el tipo del suelo que pisa
+C 0xA383 sobre el hueco
+C 0xA387 yendo de lado?
+C 0xA389 el tercio de la pantalla de la fila de arriba
+C 0xA38C y si no, dos pasos por cuadro
+C 0xA390 26 pasos
+C 0xA398 el paso de ahora
+C 0xA39B un valor cada dos pasos
+C 0xA3A0 el ultimo valor sirve para los tres ultimos
+C 0xA3A5 un punto arriba, nada o un punto abajo, por dos
+C 0xA3A9 la vuelta a harry se tira
+C 0xA3AA el tercio de la pantalla de la fila de arriba
+C 0xA3AE la pose del aire
+C 0xA3B0 yendo de lado, la del aire
+C 0xA3B5 el dibujo F4: los brazos en alto
+C 0xA3BC cabeza y cuerpo, a la derecha
+C 0xA3BF cabeza y brazos
+C 0xA3C2 y las piernas
+C 0xA3C5 piernas
+C 0xA3CB cabeza y cuerpo, a la izquierda
+C 0xA3CE cabeza y brazos
+C 0xA3D4 dibujo de la cabeza
+C 0xA3D9 dibujo del cuerpo
+C 0xA3DC las piernas ya estan en la VRAM
+C 0xA3E3 el salto ha acabado
+C 0xA3E6 ya no salta
+C 0xA3E9 el paso en X que lleva
+C 0xA3ED si iba parado, al suelo
+C 0xA3EF el tipo del suelo que pisa
+C 0xA3F2 un hueco delante: sigue con la pose del aire
+C 0xA3F4 el pozo con repisa
+C 0xA3F8 la orilla izquierda
+C 0xA3FC la orilla derecha
+C 0xA3FE quieto
+C 0xA400 de pie
+C 0xA403 la del aire
+C 0xA415 32 bytes por dibujo
+C 0xA418 numero de dibujos por 32
+C 0xA41C por 32
+C 0xA421 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0xA424 a la RAM, desde E000
+C 0xA428 modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0xA42B HL = la otra mitad
+C 0xA42E 16 lineas
+C 0xA431 de derecha a izquierda, y las dos mitades se cambian
+C 0xA435 lo que sale de una entra en la otra
+C 0xA439 nueve giros: A queda con la otra mitad
+C 0xA440 al dibujo siguiente
+C 0xA44C modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0xA44F de vuelta a la VRAM
+C 0xA454 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0xA45A corriendo hacia abajo: sigue
+C 0xA45D la Y de Harry
+C 0xA460 colgado y alto en la pantalla
+C 0xA462 que baje el mundo
+C 0xA467 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0xA46B ha saltado al pozo desde una repisa
+C 0xA46E la X de Harry
+C 0xA471 la X nueva
+C 0xA473 el cordel hacia un lado
+C 0xA479 o hacia el otro
+C 0xA47C arriba o abajo?
+C 0xA480 arriba: 0, sube en todos los cuadros
+C 0xA482 nada: 1, uno de cada dos; abajo: 2, tambien la mitad, a tirones
+C 0xA484 cuadros de juego
+C 0xA489 la celda de arriba de la pantalla
+C 0xA48C la pantalla mas honda
+C 0xA490 filas que se ven de la primera celda, de 1 a 7
+C 0xA493 y cinco filas a la vista: sube el, no el mundo
+C 0xA495 en otro caso, el mundo
+C 0xA49A sube el solo
+C 0xA4A0 sube con el mundo
+C 0xA4A3 la Y de Harry
+C 0xA4A6 el globo, 29 puntos por encima de Harry
+C 0xA4AF la celda cuyo suelo pisa
+C 0xA4B2 el piso 9, columna 4: el final del pozo
+C 0xA4B6 la altura dentro del piso; en 38 pisa el suelo
+C 0xA4B9 a media altura
+C 0xA4BD se suelta
+C 0xA4BF y cae
+C 0xA4C1 el ruido del globo
+C 0xA4C3 el efecto; con el bit 7, ya sonando
+C 0xA4C6 la melodia de andar
+C 0xA4C8 la melodia; con el bit 7, ya sonando
+C 0xA4D1 los brazos en alto
+C 0xA4D7 cabeza y brazos
+C 0xA4DA el dibujo FC: las piernas
+C 0xA4DD las piernas de quieto
+C 0xA4E4 mirando a la derecha
+C 0xA4E9 los brazos en alto, a la izquierda
+C 0xA4EF cabeza y brazos
+C 0xA4F6 dibujo de la cabeza
+C 0xA4FB dibujo del cuerpo
+C 0xA4FE las piernas, el dibujo 48
+C 0xA504 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0xA507 corriendo la pantalla?
+C 0xA50A filas que se ven de la primera celda, de 1 a 7
+C 0xA50D a tres filas justas
+C 0xA511 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xA514 y a un cuarto de llegar, espera
+C 0xA518 dos puntos mas arriba en el piso
+C 0xA51D queda piso
+C 0xA51F la celda cuyo suelo pisa
+C 0xA522 al piso de encima
+C 0xA524 la celda cuyo suelo pisa
+C 0xA527 por abajo
+C 0xA529 la altura dentro del piso; en 38 pisa el suelo
+C 0xA52C el mundo baja un cuarto
+C 0xA52E hacia arriba
+C 0xA543 los registros de antes se guardan al otro lado
+C 0xA544 el primer sitio de los cuatro
+C 0xA547 en que sitio de los cuatro empieza la lista de objetos
+C 0xA54A la celda de arriba de la pantalla
+C 0xA54D una celda mas arriba de la segunda
+C 0xA550 cuatro celdas
+C 0xA552 el objeto de cada una
+C 0xA55F en que sitio de los cuatro empieza la lista de objetos
+C 0xA562 en el cuarto sitio?
+C 0xA567 vuelta al primero
+C 0xA56B en que sitio de los cuatro empieza la lista de objetos
+C 0xA56F la celda que entra es la cuarta de abajo
+C 0xA575 en que sitio de los cuatro empieza la lista de objetos
+C 0xA578 en el primero?
+C 0xA57D vuelta al cuarto
+C 0xA581 en que sitio de los cuatro empieza la lista de objetos
+C 0xA587 DE = su sitio
+C 0xA588 que hay en esa celda
+C 0xA58B la cifra del objeto, por dos
+C 0xA590 la rutina de su clase
+C 0xA592 la tabla
+C 0xA597 el byte bajo
+C 0xA599 y el alto
+C 0xA59C la celda
+C 0xA59E 77: recien llegado
+C 0xA5A2 y lo demas a cero
+C 0xA5A4 paso, dibujo, L, X e Y
+C 0xA5AB los sprites de los objetos
+C 0xA5B1 cuatro por tres sprites de cuatro bytes
+C 0xA5B6 en que sitio de los cuatro empieza la lista de objetos
+C 0xA5B9 filas que se ven de la primera celda, de 1 a 7
+C 0xA5BC filas que ya se han ido por arriba
+C 0xA5BE ocho puntos cada una
+C 0xA5BF ocho puntos por fila
+C 0xA5C2 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xA5C5 mas los cuartos
+C 0xA5C7 cuantos cuartos faltan para la fila entera
+C 0xA5C9 dos puntos por cuarto
+C 0xA5CB C = altura de la primera celda en la pantalla
+C 0xA5D0 cuatro objetos
+C 0xA5D2 DE = su rutina
+C 0xA5D7 fuera de la pantalla?
+C 0xA5DB por debajo de B0 no se pinta
+C 0xA5DE guarda donde estaban sus datos
+C 0xA5E1 su rutina
+C 0xA5E4 IX vuelve a sus sprites
+C 0xA5E6 L cambia de sitio para no perderlo
+C 0xA5E9 el paso, a donde estaba
+C 0xA5ED y lo demas
+C 0xA5F1 la Y del primer sprite
+C 0xA5F2 su Y, para los choques
+C 0xA5F8 cada celda, 56 puntos mas abajo
+C 0xA5FC tres sprites por objeto
+C 0xA602 el ultimo sitio?
+C 0xA606 vuelta al primero
+C 0xA608 el siguiente
+C 0xA60A otra celda
+C 0xA60E la direccion de la rutina, a la pila
+C 0xA610 B = la celda
+C 0xA612 C = el paso
+C 0xA614 D y E, los dos campos que siguen
+C 0xA61A E = la X
+C 0xA61B H = la altura de su celda
+C 0xA61C salta a la rutina
+C 0xA637 sin sprites
+C 0xA63B 3A mas abajo que su celda
+C 0xA63D la Y del primer sprite
+C 0xA640 y en X = 3A
+C 0xA642 la X del primer sprite
+C 0xA645 el dibujo del primer sprite
+C 0xA649 el color del primer sprite
+C 0xA650 recien llegado?
+C 0xA652 pone C y la X de entrada
+C 0xA658 el vaiven de los que vuelan, de 0 a 2F
+C 0xA65C dos vueltas de 24 pasos
+C 0xA662 la segunda mitad, al reves
+C 0xA666 23 menos lo andado
+C 0xA668 23 menos A
+C 0xA672 a mitad de camino, el otro dibujo
+C 0xA674 cuatro numeros de dibujo mas
+C 0xA678 la curva, en AA75
+C 0xA679 mas AA75
+C 0xA683 la altura de la celda, mas la de la curva
+C 0xA684 H = el dibujo
+C 0xA688 ya se ha cogido el globo
+C 0xA68B es el globo
+C 0xA690 el primer dibujo
+C 0xA696 su altura
+C 0xA698 por debajo de la pantalla no se pinta
+C 0xA69B la Y del primer sprite
+C 0xA69E la Y del segundo
+C 0xA6A1 el dibujo del primer sprite
+C 0xA6A4 el dibujo del segundo
+C 0xA6A7 lo que queda de la parada al morir
+C 0xA6AD dos puntos a la derecha
+C 0xA6AF la X del primer sprite
+C 0xA6B5 los dos sprites, a un punto uno de otro
+C 0xA6B6 la X del segundo
+C 0xA6BA en el borde
+C 0xA6BC cuadros de juego
+C 0xA6BF espera ahi hasta el paso 16
+C 0xA6C5 y mientras, sin dibujo
+C 0xA6C6 el dibujo del primer sprite
+C 0xA6C9 el dibujo del segundo
+C 0xA6CE por encima de la fila 2: los de la superficie
+C 0xA6D2 debajo, uno verde claro y otro gris
+C 0xA6D6 el color del segundo
+C 0xA6DB en la superficie, negros
+C 0xA6DD el color del primer sprite
+C 0xA6E0 el color del segundo
+C 0xA6E6 el paso cambia de signo
+C 0xA6EB entra por 20
+C 0xA6ED el estado de Harry, un bit por cosa
+C 0xA6F2 si Harry cae, por 42
+C 0xA6F8 si va en globo, por 60
+C 0xA6FE si esta en la escalera, por A0
+C 0xA706 la columna 4?
+C 0xA70C la celda cuyo suelo pisa
+C 0xA70F dos pisos por encima de Harry?
+C 0xA713 el estado de Harry, un bit por cosa
+C 0xA716 andando, sin caer ni colgado?
+C 0xA71A el dibujo del globo
+C 0xA720 la vuelta al murcielago se tira
+C 0xA722 55: es el globo
+C 0xA727 el estado de Harry, un bit por cosa
+C 0xA72A va Harry en el?
+C 0xA72D 66: ya no sale mas de esta celda
+C 0xA730 con el mismo vaiven
+C 0xA734 lo que queda de la parada al morir
+C 0xA73B dos puntos, como el murcielago
+C 0xA73D un poco mas abajo
+C 0xA73F el cordel, derecho
+C 0xA741 la Y del primer sprite
+C 0xA744 la Y del segundo
+C 0xA747 la cuerda, debajo
+C 0xA749 la Y del tercero
+C 0xA74C el dibujo del primer sprite
+C 0xA750 el dibujo del segundo
+C 0xA754 el dibujo del tercero
+C 0xA757 azul oscuro
+C 0xA75B rojo claro
+C 0xA75F blanco
+C 0xA763 la X del primer sprite
+C 0xA766 la X del segundo
+C 0xA769 la X del tercero
+C 0xA770 si es nuevo, por donde entra
+C 0xA773 el dibujo de bajar
+C 0xA777 el vaiven de los que vuelan, de 0 a 2F
+C 0xA77F la segunda mitad, al reves
+C 0xA781 47 menos lo andado
+C 0xA785 en el centro del vaiven, el otro dibujo
+C 0xA78F las alas al otro lado
+C 0xA793 la curva
+C 0xA795 mas AA75
+C 0xA79D el doble que el murcielago: 14 puntos
+C 0xA7A1 la Y del primer sprite
+C 0xA7A4 la Y del segundo
+C 0xA7A8 el paso negativo, a la izquierda
+C 0xA7AC los dibujos que miran al otro lado
+C 0xA7AE el dibujo del primer sprite
+C 0xA7B1 dos sprites
+C 0xA7B3 el dibujo del segundo
+C 0xA7B7 lo que queda de la parada al morir
+C 0xA7BE el paso
+C 0xA7C0 los dos sprites, uno encima de otro
+C 0xA7C3 la X del segundo
+C 0xA7C8 en el borde, media vuelta
+C 0xA7CE blanco
+C 0xA7D2 y rojo
+C 0xA7D7 la X de Harry
+C 0xA7DC Harry en la mitad derecha?
+C 0xA7E0 mas adentro
+C 0xA7E4 el paso inicial
+C 0xA7E6 yendo a la izquierda
+C 0xA7E9 pegado al suelo
+C 0xA7EC fuera de la pantalla
+C 0xA7EF la Y del primer sprite
+C 0xA7F5 si es nuevo, al centro
+C 0xA7F8 lo que queda de la parada al morir
+C 0xA7FE la celda cuyo suelo pisa
+C 0xA801 en su mismo piso?
+C 0xA806 la altura dentro del piso; en 38 pisa el suelo
+C 0xA809 y con los pies en el?
+C 0xA80D el estado de Harry, un bit por cosa
+C 0xA810 sin saltar ni caer
+C 0xA814 a la izquierda
+C 0xA816 la X de Harry
+C 0xA819 donde esta Harry
+C 0xA81C o a la derecha
+C 0xA81F un punto
+C 0xA821 media vuelta en los bordes
+C 0xA829 la X del primer sprite
+C 0xA82C cuadros de juego
+C 0xA831 uno de cada cuatro cuadros, el otro dibujo
+C 0xA833 las patas
+C 0xA83C mirando al otro lado
+C 0xA83E el dibujo del primer sprite
+C 0xA841 el color del primer sprite
+C 0xA846 empieza en el centro
+C 0xA84B cuadros de juego
+C 0xA84F 32 cuadros de salto y 32 parada
+C 0xA853 en el suelo
+C 0xA85A la segunda mitad, bajando
+C 0xA85C sube 15 puntos y los baja
+C 0xA861 la Y del primer sprite
+C 0xA864 la X, de 69 a 88
+C 0xA869 parada en un lado
+C 0xA86D un salto a cada lado
+C 0xA871 el lado contrario
+C 0xA875 la X del primer sprite
+C 0xA879 en el aire, estirada
+C 0xA87F en el suelo, sentada
+C 0xA885 al acabar el salto ya mira al otro lado
+C 0xA889 se da la vuelta al caer
+C 0xA890 los dibujos a la izquierda
+C 0xA894 el dibujo del primer sprite
+C 0xA897 verde
+C 0xA89C a la izquierda, en 30
+C 0xA8A0 a la derecha, en C0
+C 0xA8A2 tesoros cogidos: oro y rata
+C 0xA8A5 nada cogido aun
+C 0xA8A8 busca en la lista de lo cogido
+C 0xA8AE la lista de lo cogido
+C 0xA8B1 esta su celda?
+C 0xA8B5 cogido: no se pinta
+C 0xA8B6 la X del primer sprite
+C 0xA8BA el suelo que tiene debajo
+C 0xA8BC que hay en esa celda
+C 0xA8C1 en la tierra maciza, cuatro puntos mas abajo
+C 0xA8C9 mas la de su celda
+C 0xA8CA la Y del primer sprite
+C 0xA8CD brilla: cambia en cada cuadro
+C 0xA8D1 cambia de dibujo con el paso
+C 0xA8D5 el dibujo del primer sprite
+C 0xA8D8 blanco
+C 0xA8DD Quickclaw, cogido
+C 0xA8E0 cogido: no se pinta
+C 0xA8E2 el cuerpo va en dos sprites y la cola en el tercero
+C 0xA8E4 la X del tercero
+C 0xA8E9 la X del segundo
+C 0xA8EE la X del primer sprite
+C 0xA8F4 la Y del primer sprite
+C 0xA8F7 la Y del segundo
+C 0xA8FC la Y del tercero
+C 0xA8FF los tres, amarillo claro
+C 0xA903 el color del segundo
+C 0xA907 el color del tercero
+C 0xA90C un dibujo
+C 0xA90F cuadros de juego
+C 0xA912 cada dos cuadros
+C 0xA916 o el otro
+C 0xA919 a la VRAM, si no estaba
+C 0xA91D el dibujo del primer sprite
+C 0xA921 el dibujo del segundo
+C 0xA925 el dibujo del tercero
+C 0xA92A tesoros cogidos: oro y rata
+C 0xA92D nada cogido aun
+C 0xA930 busca en la lista de lo cogido
+C 0xA939 la lista de lo cogido
+C 0xA93D cogida: no se pinta
+C 0xA93F recien llegada?
+C 0xA943 en X = 33
+C 0xA947 el dibujo de la rata
+C 0xA94A a la VRAM, si no estaba
+C 0xA94E la X del primer sprite
+C 0xA954 la Y del primer sprite
+C 0xA957 gris
+C 0xA95B lo que queda de la parada al morir
+C 0xA961 la celda cuyo suelo pisa
+C 0xA964 Harry en su piso?
+C 0xA968 quieta
+C 0xA96B en el tope, en C1
+C 0xA96F la X de Harry
+C 0xA972 y Harry no la ha pasado: quieta
+C 0xA976 dos puntos a la derecha
+C 0xA979 la rata va empujando a Harry
+C 0xA97D ya va empujando
+C 0xA97F la X de Harry
+C 0xA984 a menos de seis puntos detras de el?
+C 0xA989 se pega a el
+C 0xA98C y lo lleva a dos puntos por cuadro
+C 0xA98E hacia donde mira y a que paso: 2, FE...
+C 0xA991 el paso en X que lleva
+C 0xA994 la rata va empujando a Harry
+C 0xA998 hasta E1
+C 0xA99C el estado de Harry, un bit por cosa
+C 0xA99F y ahi lo tira de un salto
+C 0xA9A1 el estado de Harry, un bit por cosa
+C 0xA9A6 el paso del salto, de 0 a 25
+C 0xA9A9 la rata va empujando a Harry
+C 0xA9AC a tres puntos por cuadro
+C 0xA9AE el paso en X que lleva
+C 0xA9B1 cuadros de juego
+C 0xA9B4 las patas, cada cuatro cuadros
+C 0xA9BC el dibujo del primer sprite
+C 0xA9C0 Rhonda, cogida
+C 0xA9C4 cogida: no se pinta
+C 0xA9C8 la Y del primer sprite
+C 0xA9CB la Y del segundo
+C 0xA9D0 la Y del tercero
+C 0xA9D4 el dibujo de Rhonda
+C 0xA9D7 a la VRAM, si no estaba
+C 0xA9DB en X = 40
+C 0xA9DD la X del primer sprite
+C 0xA9E0 la X del segundo
+C 0xA9E3 la X del tercero
+C 0xA9E6 amarillo claro
+C 0xA9EA rojo oscuro
+C 0xA9EE verde
+C 0xA9F2 el dibujo del primer sprite
+C 0xA9F6 el dibujo del segundo
+C 0xA9FA el dibujo del tercero
+C 0xA9FF los dos dibujos de la anguila
+C 0xAA01 con el vaiven de los que vuelan
+C 0xAA06 la Y del primer sprite
+C 0xAA09 el dibujo del primer sprite
+C 0xAA0C lo que queda de la parada al morir
+C 0xAA12 un punto a la derecha
+C 0xAA13 cuadros de juego
+C 0xAA16 un cuadro de cada dos
+C 0xAA1A el azar: el registro de refresco
+C 0xAA1D la X del primer sprite
+C 0xAA22 el bit 3 decide
+C 0xAA24 negra
+C 0xAA26 o blanca
+C 0xAA28 el color del primer sprite
+C 0xAA2C el diamante, cogido
+C 0xAA30 cogido: no se pinta
+C 0xAA34 la Y del segundo
+C 0xAA39 la Y del primer sprite
+C 0xAA3D el del anillo
+C 0xAA40 a la VRAM, si no estaba
+C 0xAA44 en X = 40
+C 0xAA46 la X del primer sprite
+C 0xAA49 la X del segundo
+C 0xAA4C blanco
+C 0xAA50 amarillo claro
+C 0xAA54 el dibujo del primer sprite
+C 0xAA58 el dibujo del segundo
+C 0xAA5D que dibujo hay cargado en 3F20
+C 0xAA60 si ya esta en la VRAM, nada
+C 0xAA63 el dibujo E4
+C 0xAA67 que dibujo hay cargado en 3F20
+C 0xAA6A 32 bytes por sprite
+C 0xAA72 hasta B
+C 0xAA8D un nop suelto
+C 0xAA8E el estado de Harry, un bit por cosa
+C 0xAA93 muerto, ya no le toca nada
+C 0xAA94 el estado del VDP; el bit 5, dos sprites se tocan
+C 0xAA97 el choque lo da el VDP: bit 5 de su estado
+C 0xAA9A la Y de Harry
+C 0xAA9E el centro de Harry, 10 mas abajo
+C 0xAAA2 el estado de Harry, un bit por cosa
+C 0xAAA5 cayendo o en el globo?
+C 0xAAA9 la celda cuyo suelo pisa
+C 0xAAAE solo en la columna del pozo
+C 0xAAB2 el tipo del suelo que pisa
+C 0xAAB5 y sobre el hueco
+C 0xAABA las manos, 18 mas arriba
+C 0xAAC0 nada cerca
+C 0xAAC4 no es el globo
+C 0xAAC5 el estado de Harry, un bit por cosa
+C 0xAAC8 colgado
+C 0xAACA y el salto, cortado
+C 0xAACC el estado de Harry, un bit por cosa
+C 0xAACF la melodia del globo
+C 0xAAD1 la melodia; con el bit 7, ya sonando
+C 0xAAD4 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0xAAD7 corriendo hacia arriba?
+C 0xAADB la Y de Harry
+C 0xAADE alto en la pantalla?
+C 0xAAE1 que corra hacia abajo
+C 0xAAE3 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0xAAEA hay algo cerca
+C 0xAAEF el propio globo
+C 0xAAF0 el estado de Harry, un bit por cosa
+C 0xAAF5 y no va en el
+C 0xAAF6 un choque lejos de todos: el globo ha dado contra otro
+C 0xAAF8 a caer
+C 0xAAFA el estado de Harry, un bit por cosa
+C 0xAAFD la melodia de andar
+C 0xAAFF la melodia; con el bit 7, ya sonando
+C 0xAB02 el ruido del globo
+C 0xAB04 el efecto; con el bit 7, ya sonando
+C 0xAB08 B = la X del objeto
+C 0xAB09 cuatro bytes atras, su celda
+C 0xAB0E D = la celda
+C 0xAB0F que hay en esa celda
+C 0xAB12 la cifra del objeto
+C 0xAB16 la clase
+C 0xAB18 E = su clase
+C 0xAB1A de 8 en adelante, bichos
+C 0xAB1C un bicho
+C 0xAB1E de 1 a 7; la cruz?
+C 0xAB22 la ultima cruz tocada
+C 0xAB26 la misma de antes
+C 0xAB28 la nueva
+C 0xAB2B su ruido
+C 0xAB2D el efecto; con el bit 7, ya sonando
+C 0xAB31 5, 6 y 7: Quickclaw, Rhonda y el diamante
+C 0xAB35 el oro
+C 0xAB39 la rata va empujando a Harry
+C 0xAB3D mientras empuja, la rata no se deja
+C 0xAB3E la X de Harry
+C 0xAB42 hay que llegarle por la izquierda
+C 0xAB48 cuantos hay ya
+C 0xAB4C su sitio en la lista
+C 0xAB4F al final de la lista
+C 0xAB50 esta celda ya no tiene tesoro
+C 0xAB51 tesoros cogidos: oro y rata
+C 0xAB54 AC66 y la clase
+C 0xAB59 cuantos miles
+C 0xAB5D el ruido de tesoro
+C 0xAB5F el efecto; con el bit 7, ya sonando
+C 0xAB62 la melodia; con el bit 7, ya sonando
+C 0xAB65 la alegre, ya sonando?
+C 0xAB67 que siga
+C 0xAB68 la alegre
+C 0xAB6A la melodia; con el bit 7, ya sonando
+C 0xAB6E E060, E061 o E062
+C 0xAB74 y se marca
+C 0xAB75 distinto de cero: cogido
+C 0xAB78 la melodia del final, que es un silencio
+C 0xAB7A la melodia; con el bit 7, ya sonando
+C 0xAB7D el estado de Harry, un bit por cosa
+C 0xAB80 muerto
+C 0xAB82 el estado de Harry, un bit por cosa
+C 0xAB85 79 cuadros parado
+C 0xAB87 lo que queda de la parada al morir
+C 0xAB8B muerto, de vuelta?
+C 0xAB8E hacia donde mira y a que paso: 2, FE...
+C 0xAB91 C = hacia donde mira
+C 0xAB92 lo que queda de la parada al morir
+C 0xAB96 aun parado
+C 0xAB9A nueve puntos por cuadro
+C 0xABA1 la altura dentro del piso; en 38 pisa el suelo
+C 0xABA4 en la mitad de arriba del piso, el techo
+C 0xABA6 en la de abajo, el suelo
+C 0xABAC la celda cuyo suelo pisa
+C 0xABB1 que hay en esa celda
+C 0xABB6 tres huecos?
+C 0xABBA la X
+C 0xABBD encima del de la izquierda?
+C 0xABBF a la izquierda de los dos
+C 0xABC5 o del de la derecha?
+C 0xABC7 por el hueco de la derecha
+C 0xABCB por el de la izquierda
+C 0xABCD fuera de los huecos, tierra
+C 0xABCE de 0 a 3 hay suelo
+C 0xABD0 atraviesa tierra: se recorta como en un agujero
+C 0xABD7 el bit 4 y el 3 se rehacen
+C 0xABDB la ultima cruz tocada
+C 0xABDE la fila del suelo de la cruz
+C 0xABE1 sin la columna
+C 0xABE7 ya en esa fila?
+C 0xABEA hacia abajo
+C 0xABEE o hacia arriba
+C 0xABF3 la columna de la cruz
+C 0xABFA ya en esa columna?
+C 0xABFD hacia la derecha
+C 0xAC01 o hacia la izquierda
+C 0xAC04 cuadros, tambien durante la parada
+C 0xAC07 parpadea: ocho cuadros si y ocho no
+C 0xAC0D la vuelta a harry se tira
+C 0xAC11 la X de Harry
+C 0xAC14 en la columna: hasta X = 38
+C 0xAC1A justo en la cruz
+C 0xAC1C los tres sprites
+C 0xAC22 un cuadro menos de parada
+C 0xAC23 lo que queda de la parada al morir
+C 0xAC28 la melodia de volver
+C 0xAC2A la melodia; con el bit 7, ya sonando
+C 0xAC2F cuadros, tambien durante la parada
+C 0xAC32 parpadea tambien aqui
+C 0xAC36 sin color: no se ve
+C 0xAC37 color de la cabeza
+C 0xAC3A color del cuerpo
+C 0xAC3D color de las piernas
+C 0xAC41 Harry no se pinta
+C 0xAC45 Harry, con sus colores
+C 0xAC48 la altura dentro del piso; en 38 pisa el suelo
+C 0xAC4B hasta el suelo
+C 0xAC4F sigue bajando
+C 0xAC56 la misma columna?
+C 0xAC5B la X de Harry
+C 0xAC5E encima de la cruz
+C 0xAC62 a jugar: ni muerto ni nada
+C 0xAC64 el paso en X que lleva
+C 0xAC6F la X de Harry menos la suya
+C 0xAC72 menos de 16 puntos a cada lado
+C 0xAC74 lejos en X
+C 0xAC78 la Y
+C 0xAC7B de 32 por encima a 16 por debajo
+C 0xAC7D lejos en Y
+C 0xAC7E la distancia, que quiza valga
+C 0xAC80 su celda, cuatro bytes atras
+C 0xAC81 a su celda
+C 0xAC85 que hay en esa celda
+C 0xAC88 la cifra del objeto
+C 0xAC8A sin objeto: no cuenta
+C 0xAC8C la anguila es mas estrecha
+C 0xAC98 de 12 por encima a 8 por debajo
+C 0xAC9D acarreo si vale
+C 0xACA0 sin objeto: sin acarreo
+C 0xACA2 en que sitio de los cuatro empieza la lista de objetos
+C 0xACA5 cuatro objetos
+C 0xACA8 ocho bytes cada uno
+C 0xACAE el primero vale
+C 0xACB2 el paso del primer objeto; 55 es el globo
+C 0xACB8 55 es el globo
+C 0xACC2 el efecto; con el bit 7, ya sonando
+C 0xACC6 ninguno
+C 0xACC7 ya empezado
+C 0xACCA empieza
+C 0xACCC el efecto; con el bit 7, ya sonando
+C 0xACD0 seis bytes de trabajo a cero
+C 0xACD9 dos bytes por efecto
+C 0xACDD la tabla del efecto 1, menos dos
+C 0xACE0 BC = la rutina
+C 0xACE4 la rutina, a la pila
+C 0xACE5 HL = el contador del efecto
+C 0xACE8 y salta a ella
+C 0xACEB 16 tics
+C 0xACF2 cuatro tics por nota
+C 0xACF5 dos bytes por nota
+C 0xACF6 tono, byte bajo
+C 0xACF8 tono C, bajo
+C 0xACFC y alto
+C 0xACFD tono C, alto
+C 0xAD00 volumen 12
+C 0xAD02 volumen C
+C 0xAD08 32 tics
+C 0xAD0C un punto menos cada dos tics
+C 0xAD11 volumen C
+C 0xAD14 el tono 0A0
+C 0xAD16 tono C, bajo
+C 0xAD1A tono C, alto
+C 0xAD20 16 tics
+C 0xAD24 un punto menos por tic
+C 0xAD26 volumen C
+C 0xAD29 el mezclador, con ruido en la voz C
+C 0xAD2B mezclador
+C 0xAD2E el ruido mas grave
+C 0xAD30 ruido
+C 0xAD36 16 tics
+C 0xAD3A un punto menos por tic
+C 0xAD3C volumen C
+C 0xAD3F el tono 3FF
+C 0xAD41 tono C, bajo
+C 0xAD46 tono C, alto
+C 0xAD4B volumen C
+C 0xAD4F el efecto; con el bit 7, ya sonando
+C 0xAD55 32 tics
+C 0xAD59 un punto menos cada dos tics
+C 0xAD5E volumen C
+C 0xAD61 el tono 050
+C 0xAD63 tono C, bajo
+C 0xAD67 tono C, alto
+C 0xAD80 la voz A
+C 0xAD82 donde empieza su lista
+C 0xAD83 HL = la lista
+C 0xAD8C su primera nota
+C 0xAD91 cinco bytes por voz
+C 0xAD98 tres voces
+C 0xAD99 tres
+C 0xAD9E cuantos semitonos mas arriba, por dos
+C 0xADA0 por donde va, primero el byte alto
+C 0xADA1 y despues el byte bajo
+C 0xADA6 1E: ligada a la anterior
+C 0xADAC C = la nota
+C 0xADAD la duracion, en los tres bits de arriba
+C 0xADB0 de 0 a 7
+C 0xADB2 en tics
+C 0xADB7 el semitono, en palabras
+C 0xADBD y los semitonos
+C 0xADBF modo: 0 jugando, 1 titulo, 3 a 7F espera, 80 demostracion
+C 0xADC3 en el titulo, la espera y la demostracion, silencio
+C 0xADC4 la melodia; con el bit 7, ya sonando
+C 0xADC8 ya sonando
+C 0xADCB seis bytes por melodia, desde AF89
+C 0xADCE por seis
+C 0xADD4 el golpe de redoble
+C 0xADD7 lo que falta para otro golpe
+C 0xADDA por donde va el ritmo
+C 0xADDF ya sonando
+C 0xADE1 la melodia; con el bit 7, ya sonando
+C 0xADE5 las tres voces
+C 0xADEF un tic de la voz
+C 0xADF3 cinco bytes por voz
+C 0xADF4 cinco bytes mas alla
+C 0xADF9 tres voces
+C 0xADFE tonos en las tres, sin ruido
+C 0xAE00 mezclador
+C 0xAE06 el efecto va el ultimo: manda el en la voz C
+C 0xAE09 volumen del redoble
+C 0xAE0D el volumen del redoble
+C 0xAE11 un punto menos por tic
+C 0xAE16 lo que sigue prepara un ruido que nadie usa
+C 0xAE22 el ruido del redoble, que no lee nadie
+C 0xAE26 un tic menos
+C 0xAE28 aun no toca golpe
+C 0xAE2B la melodia; con el bit 7, ya sonando
+C 0xAE2E la melodia, sin la marca
+C 0xAE34 los tics por golpe
+C 0xAE37 lo que dura un golpe de esta melodia
+C 0xAE3D 16 golpes
+C 0xAE3F por donde va
+C 0xAE40 el ritmo de la melodia
+C 0xAE43 donde empieza su ritmo
+C 0xAE46 mas lo andado
+C 0xAE49 el golpe
+C 0xAE4B FF: vuelta al primero
+C 0xAE51 el golpe que toca
+C 0xAE52 para los tics que siguen
+C 0xAE53 la cifra alta: caja o bombo
+C 0xAE55 cero: silencio
+C 0xAE58 el bit 5, la caja
+C 0xAE5A el bombo, ocho tics
+C 0xAE5E la caja, cinco
+C 0xAE60 volumen del redoble
+C 0xAE68 el ruido del redoble, que no lee nadie
+C 0xAE6B volumen del redoble
+C 0xAE6F callado
+C 0xAE73 el efecto; con el bit 7, ya sonando
+C 0xAE76 con un efecto, no suena
+C 0xAE78 bit 0 pausa, bit 1 sin musica
+C 0xAE7B sin musica, tampoco
+C 0xAE7E la caja lleva ruido
+C 0xAE83 el ruido 8
+C 0xAE85 ruido
+C 0xAE88 el mezclador, con ruido en la voz C
+C 0xAE8A mezclador
+C 0xAE8E el byte alto del tono: 0 o 2
+C 0xAE90 tono A, alto
+C 0xAE93 bombo grave, 21B
+C 0xAE97 o el otro, 084
+C 0xAE99 copia del PSG: tono A, bajo
+C 0xAE9C volumen del redoble
+C 0xAE9F el volumen
+C 0xAEA1 volumen C
+C 0xAEA5 el efecto; con el bit 7, ya sonando
+C 0xAEA9 manda el efecto
+C 0xAEAA volumen C
+C 0xAEAF ocho por melodia
+C 0xAEB6 la melodia, de 1 a 5
+C 0xAEB9 menos una
+C 0xAEBB ocho duraciones por melodia
+C 0xAEBF la que toca
+C 0xAEC1 A = los tics
+C 0xAEC6 DE = por donde va
+C 0xAECA un tic menos
+C 0xAECB el ultimo de la nota
+C 0xAECD sigue la misma
+C 0xAED0 la nota siguiente
+C 0xAED2 1E: ligada
+C 0xAED7 la nota
+C 0xAEE0 los tres bits de la duracion
+C 0xAEE3 de 0 a 7
+C 0xAEE5 en tics
+C 0xAEEA la nota
+C 0xAEEC 1D: fin de la melodia
+C 0xAEF0 en palabras
+C 0xAEF6 1F: silencio
+C 0xAEFB B = los semitonos de mas
+C 0xAF00 bit 0 pausa, bit 1 sin musica
+C 0xAF03 sin musica
+C 0xAF07 lo que se baja el volumen de la melodia
+C 0xAF0A siete menos de volumen
+C 0xAF0E guarda por donde va
+C 0xAF11 byte alto
+C 0xAF12 y el byte bajo
+C 0xAF14 callado
+C 0xAF19 ligada a la siguiente: no se corta
+C 0xAF1E un tic callado entre nota y nota
+C 0xAF23 saltos de la fiesta del final
+C 0xAF29 acabada la fiesta
+C 0xAF2D el silencio
+C 0xAF31 la melodia que sigue
+C 0xAF32 la melodia; con el bit 7, ya sonando
+C 0xAF3C la nota y lo que sube la voz
+C 0xAF3F la voz C
+C 0xAF43 el efecto; con el bit 7, ya sonando
+C 0xAF47 calla con un efecto
+C 0xAF49 los tonos, dos bytes por semitono
+C 0xAF4E la nota, mas lo que sube la voz
+C 0xAF51 dos registros por voz
+C 0xAF55 a la copia del PSG
+C 0xAF57 byte bajo
+C 0xAF58 el byte bajo
+C 0xAF5B byte alto
+C 0xAF5C y el alto
+C 0xAF63 E40F al reves: 15 menos lo que se baja
+C 0xAF67 los volumenes, desde el registro 8
+C 0xAF69 E408, E409 o E40A
+C 0xAF6E el volumen de la voz
+C 0xAF71 del 10 al 0
+C 0xAF74 mezclador
+C 0xAF77 los puertos del PSG, como los quiere el MSX
+C 0xAF79 mezclador
+C 0xAF7E de atras adelante
+C 0xAF80 el registro
+C 0xAF83 su valor
+C 0xB283 las letras, 80 caracteres mas alla: para los tres tercios del titulo
+C 0xB28C 768 bytes
+C 0xB28F altura 0
+C 0xB295 tres veces la misma
+C 0xB298 altura 1
+C 0xB2A1 colores de la altura 0
+C 0xB2AA colores de la altura 1
+C 0xB2B3 la tabla de nombres en blanco
+C 0xB2BC los lados, el agua y la hierba, altura 0
+C 0xB2C5 sus colores
+C 0xB2CE altura 1: los mismos, dos lineas mas abajo
+C 0xB2D4 a partir de la altura 0
+C 0xB2DA y sus colores
+C 0xB2E0 a partir de la altura 0
+C 0xB2E6 la escalera, en el tercer tercio
+C 0xB2ED altura 2
+C 0xB2F6 altura 3
+C 0xB2FF colores de la altura 2
+C 0xB308 colores de la altura 3
+C 0xB314 las cuatro alturas: 09, 0B, 0D y 0F
+C 0xB31A la direccion alta crece
+C 0xB31B dos paginas mas alla
+C 0xB322 tres tercios
+C 0xB327 la lista entera
+C 0xB32D ocho paginas mas alla
+C 0xB32E el tercio siguiente
+C 0xB337 lee de DE
+C 0xB338 lee uno
+C 0xB33C y escribe en HL
+C 0xB342 hasta BC = 0
+C 0xB348 33: fin
+C 0xB34D de uno en uno
+C 0xB34F los dos trozos
+C 0xB358 dos lineas de lo que entra por arriba
+C 0xB360 seis del propio caracter
+C 0xB362 seis lineas
+C 0xB367 78 mas alla, su pareja de debajo
+C 0xB36B las dos lineas que no cabian
+C 0xB36D dos lineas
+C 0xB376 y seis de las suyas
+C 0xB378 seis lineas
+C 0xB37E el caracter siguiente
+C 0xB385 lee
+C 0xB389 escribe
+C 0xB392 altura 2, a partir de la 1
+C 0xB39E sus colores
+C 0xB3AA altura 3, a partir de la 2
+C 0xB3B6 sus colores
+C 0xB3C2 y la escalera
+C 0xB3EA listo para escribir
+C 0xB3F3 el puerto de datos adelanta solo
+C 0xB3F6 filas que se ven de la primera celda, de 1 a 7
+C 0xB3FA siete filas por celda
+C 0xB3FD C = las que ya se han ido por arriba
+C 0xB3FF la celda de arriba de la pantalla
+C 0xB402 lo que se ve de la primera
+C 0xB405 la segunda y la tercera, enteras
+C 0xB408 la segunda
+C 0xB40B la tercera
+C 0xB40F hasta la fila 23
+C 0xB412 no cabe nada de la cuarta
+C 0xB415 lo que cabe de la cuarta
+C 0xB418 lo que le queda por correr a la pantalla, con el sentido en el bit 7
+C 0xB41B quieta: nada que preparar
+C 0xB41E corriendo: los caracteres de la superficie, antes de que hagan falta
+C 0xB421 una fila a la vista: entra otra celda por arriba
+C 0xB426 o por abajo
+C 0xB42A hacia la mitad, tampoco hace falta en otro caso
+C 0xB42D la celda de arriba de la pantalla
+C 0xB430 la celda de arriba
+C 0xB433 en la fila 1: la superficie en el segundo tercio
+C 0xB437 en la 2: en el primero
+C 0xB43E subiendo o bajando
+C 0xB442 bajando, la escalera
+C 0xB445 y el fondo normal
+C 0xB44D bajando, el fondo normal
+C 0xB451 hacia arriba, la hierba
+C 0xB455 lo mismo
+C 0xB459 la tierra de debajo de la hierba
+C 0xB45C la mitad de arriba
+C 0xB461 los colores
+C 0xB463 64 bytes
+C 0xB468 rojo claro sobre azul claro
+C 0xB46A los 64
+C 0xB46F en la altura 0 no hay segunda mitad
+C 0xB476 la pareja de 80
+C 0xB478 la otra mitad
+C 0xB47C lo mismo en puntos: 0, 2, 4 o 6
+C 0xB481 dos palabras por altura
+C 0xB48B la pagina de caracteres
+C 0xB490 la primera lista
+C 0xB497 la otra lista
+C 0xB49B la segunda, 80 mas alla
+C 0xB4A2 el segundo tercio
+C 0xB4A6 el primero
+C 0xB4A8 la celda de arriba de la pantalla
+C 0xB4AD en la fila 2
+C 0xB4B0 y bajando
+C 0xB4B3 las listas de la tierra
+C 0xB4B8 las dos listas
+C 0xB4BB sus colores
+C 0xB4C0 sus colores
+C 0xB4C6 la altura
+C 0xB4CA la pagina
+C 0xB4CC el caracter 1A
+C 0xB4D0 los dibujos
+C 0xB4D6 ocho bytes mas alla, los colores
+C 0xB4D9 pagina de colores
+C 0xB4E5 la direccion de la lista
+C 0xB4E6 su direccion
+C 0xB4EB a la VRAM
+C 0xB50E la altura, en paginas
+C 0xB515 mas uno
+C 0xB517 desde el caracter 5
+C 0xB51A de donde se copia: un tercio mas abajo
+C 0xB51F dibujos
+C 0xB524 y colores
+C 0xB526 los colores, 2000 mas alla
+C 0xB52C once caracteres
+C 0xB531 del tercio de abajo a este
+C 0xB537 el primero de cada altura no tiene pareja
+C 0xB53D 80 mas alla
+C 0xB540 y la pareja
+C 0xB544 cuatro alturas
+C 0xB54A dos paginas por altura
+C 0xB555 B = el tercio
+C 0xB556 lo mismo en puntos: 0, 2, 4 o 6
+C 0xB55A la pagina
+C 0xB55C el caracter 1A
+C 0xB55E la lista de esta altura
+C 0xB561 donde van
+C 0xB563 los dibujos
+C 0xB56C la altura 3 lleva otros colores
+C 0xB573 pagina de colores
+C 0xB577 los colores
+C 0xB60D FF: fin de la fila
+C 0xB611 F9: salto
+C 0xB615 FA: trozo opcional, con dos bytes mas y su numero
+C 0xB61C FB y FE: con dos bytes de direccion
+C 0xB625 una repeticion, un byte
+C 0xB627 los que ocupan mas de un byte
+C 0xB62A los que van tal cual
+C 0xB62E pasa de pagina
+C 0xB632 a donde salta
+C 0xB63B la celda
+C 0xB640 su vecina de encima
+C 0xB643 el tipo de la celda de encima
+C 0xB649 y la de la izquierda
+C 0xB64C el tipo de la celda de la izquierda, que no lee nadie
+C 0xB651 que hay en esa celda
+C 0xB654 el tipo de esta celda
+C 0xB657 la tabla de los tipos
+C 0xB65A sin el objeto
+C 0xB65C cuatro bytes por tipo
+C 0xB65D por cuatro
+C 0xB662 DE = sus filas
+C 0xB663 lo que se dibuja
+C 0xB667 y con que
+C 0xB66A IX = su rutina
+C 0xB66F a pintarla
+C 0xB671 9A5C y la celda
+C 0xB676 pasa de pagina
+C 0xB67E la celda A
+C 0xB682 la fila de debajo del plano
+C 0xB685 tantas filas mas abajo en la pantalla
+C 0xB68E los registros de llamada quedan al otro lado
+C 0xB690 la fila de la pantalla, desde 5
+C 0xB696 la tabla en la que se pinta
+C 0xB699 32 caracteres por fila
+C 0xB69A por 32
+C 0xB69E la parte alta
+C 0xB6A0 donde empieza la celda en la tabla de nombres
+C 0xB6A7 la celda que se pinta
+C 0xB6AA en las columnas pares no hay orilla a la derecha
+C 0xB6AF cinco caracteres, diez mas alla: la rampa
+C 0xB6B6 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xB6BA en la altura 2
+C 0xB6C0 la esquina
+C 0xB6C8 la celda que se pinta
+C 0xB6CB en las impares no hay orilla a la izquierda
+C 0xB6D0 cinco caracteres, diez menos
+C 0xB6D8 el tercio
+C 0xB6DE los colores de la rampa
+C 0xB6E3 67: ya es tierra
+C 0xB6E5 solo si no estan
+C 0xB6EC cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xB6EF en la altura 2
+C 0xB6F4 dos caracteres atras
+C 0xB6F6 la esquina
+C 0xB6FE la celda que se pinta
+C 0xB701 en las pares, nada a la derecha
+C 0xB706 cinco caracteres
+C 0xB70D cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xB711 en la altura 2
+C 0xB717 la esquina
+C 0xB723 en que tercio cae la celda
+C 0xB726 y sus diez caracteres de mas
+C 0xB729 el tercio de la pantalla de la fila de arriba
+C 0xB72E si empieza en el ultimo tercio, no pasa a otro
+C 0xB734 cinco filas mas abajo
+C 0xB738 en que tercio acaba
+C 0xB73E el tercio de la fila de abajo
+C 0xB741 cinco tiras por lado
+C 0xB746 de cinco caracteres
+C 0xB749 vacias
+C 0xB74E otra tira
+C 0xB751 una entrada por altura
+C 0xB754 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xB757 de 00, 40, 80 y C0 a 0, 1, 2 y 3
+C 0xB75B lo que hay que sumar
+C 0xB75E el lado izquierdo
+C 0xB761 cinco tiras de cinco
+C 0xB763 el tipo de la celda de encima
+C 0xB766 encima, la fila de los arboles
+C 0xB76D encima, tierra maciza
+C 0xB773 la celda que se pinta
+C 0xB776 la primera columna de la superficie
+C 0xB77C con pared en el piso de encima
+C 0xB781 sin ella, la primera tira se queda vacia
+C 0xB783 se salta una tira
+C 0xB786 y la deja en blanco
+C 0xB787 y quedan cuatro
+C 0xB789 el tipo de esta celda
+C 0xB78C el tipo de esta celda
+C 0xB78E la orilla del final, por abajo
+C 0xB793 la salida a la superficie
+C 0xB798 tierra maciza: sin lados
+C 0xB79E la celda que se pinta
+C 0xB7A1 con pared en este piso
+C 0xB7A6 sin ella, solo la primera tira
+C 0xB7A7 cuatro tiras menos
+C 0xB7AC los colores del lado izquierdo, desde A0
+C 0xB7AE copia las tiras y pone su color
+C 0xB7B1 y sus dibujos
+C 0xB7B4 el dibujo, que cambia con la altura
+C 0xB7B8 las tiras del lado derecho
+C 0xB7BF el tipo de la celda de encima
+C 0xB7C2 encima, los arboles
+C 0xB7C9 encima, el rio de abajo
+C 0xB7CE encima, tierra maciza
+C 0xB7D4 la celda que se pinta
+C 0xB7D7 la ultima columna de la superficie
+C 0xB7DD con pared encima
+C 0xB7E2 la primera tira, vacia
+C 0xB7E4 se salta una tira
+C 0xB7E7 y la deja en blanco
+C 0xB7E8 quedan cuatro
+C 0xB7EA el tipo de esta celda
+C 0xB7ED la orilla del final
+C 0xB7F3 la salida
+C 0xB7F8 tierra maciza: sin lados
+C 0xB7FE la celda que se pinta
+C 0xB801 con pared en este piso
+C 0xB806 solo la primera tira
+C 0xB807 cuatro tiras menos
+C 0xB80C los colores del lado derecho, desde 50
+C 0xB80E copia las tiras y pone su color
+C 0xB811 y sus dibujos
+C 0xB814 el dibujo, que cambia con la altura
+C 0xB81B la celda que se pinta
+C 0xB81E en las columnas 2, 3, 6 y 7, nada
+C 0xB823 la rampa hacia el agua
+C 0xB826 una tira de pared y cuatro de rampa
+C 0xB82C y su dibujo
+C 0xB82E la celda que se pinta
+C 0xB831 solo en las columnas 2, 3, 6 y 7
+C 0xB835 al otro lado
+C 0xB838 una tira de pared y cuatro de rampa
+C 0xB840 la celda que se pinta
+C 0xB843 en las columnas 2, 3, 6 y 7, nada
+C 0xB848 solo la rampa
+C 0xB84B las cuatro de rampa
+C 0xB857 la celda que se pinta
+C 0xB85A solo en las columnas 2, 3, 6 y 7
+C 0xB85F al otro lado
+C 0xB862 las cuatro de rampa
+C 0xB86F una tira entera
+C 0xB878 cuatro de rampa
+C 0xB881 las tiras de pared
+C 0xB884 el tipo de esta celda
+C 0xB888 color de roca en el aire
+C 0xB88D de 9 en adelante, tierra maciza
+C 0xB891 color de tierra
+C 0xB893 en las dos primeras tiras
+C 0xB896 el caracter 4
+C 0xB89D se cambia por el 9
+C 0xB89F la celda de arriba de la pantalla
+C 0xB8A2 la pantalla mas honda: los colores ya estan
+C 0xB8A6 y es tierra
+C 0xB8AA el tercio de arriba
+C 0xB8AE el tercio donde empieza
+C 0xB8B2 y el de abajo
+C 0xB8B5 la pagina de colores
+C 0xB8B9 se mira tres caracteres mas alla
+C 0xB8BC que color tiene
+C 0xB8C0 D = lo que hay
+C 0xB8C1 el tipo de esta celda
+C 0xB8C6 la rampa lleva sus propios colores
+C 0xB8CB ya estaban
+C 0xB8CE 48 bytes, seis caracteres
+C 0xB8D6 63: ya estaban
+C 0xB8DC 32 caracteres
+C 0xB8E1 en el tercio de arriba
+C 0xB8E8 y en el de abajo
+C 0xB8EE lo que hay cargado en cada tercio y lado
+C 0xB8F1 80 en adelante, el otro lado
+C 0xB8F8 ya esta
+C 0xB8FA apunta el que va a tener
+C 0xB8FC ocho dibujos de lados
+C 0xB901 izquierdo o derecho
+C 0xB904 y la altura
+C 0xB908 mas la altura
+C 0xB90B 32 bytes
+C 0xB910 de 0 a 9 no son dibujos de lado
+C 0xB914 ni de F0 en adelante
+C 0xB916 a F0 y mas, tampoco
+C 0xB918 a los demas se les suma
+C 0xB92E la columna anterior, sin salir de la fila
+C 0xB932 de 0 a 7
+C 0xB935 la misma fila
+C 0xB93B la fila
+C 0xB945 un byte por fila del plano
+C 0xB94C un bit por columna
+C 0xB94F la mascara
+C 0xB951 cero: sin pared
+C 0xB954 pasa
+C 0xB956 con pared, acarreo
+C 0xB965 empieza por la primera
+C 0xB968 las que ya no se ven
+C 0xB96E la altura, encima de cada caracter
+C 0xB972 las que se ven
+C 0xB97C con la fila de arriba a medias
+C 0xB97F cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xB985 o entera
+C 0xB988 la primera fila de la celda
+C 0xB98B el suelo de tierra
+C 0xB98E la celda que se pinta
+C 0xB991 la fila de la superficie?
+C 0xB997 sus caracteres
+C 0xB99A con hierba
+C 0xB99D el suelo de la celda
+C 0xB9A1 la fila de debajo, 15 bytes mas alla
+C 0xB9A7 la fila de debajo del suelo
+C 0xB9AA si viene una escalera de arriba
+C 0xB9AD el tipo de la celda de encima
+C 0xB9B0 tipo 2 o 3 encima
+C 0xB9B6 el suelo de la celda
+C 0xB9BA los lados
+C 0xB9BD y las filas
+C 0xB9C3 una fila mas abajo
+C 0xB9C6 32 caracteres
+C 0xB9CA a que tercio cae
+C 0xB9CB el primer tercio o el segundo
+C 0xB9D1 a los dos tercios que tocan
+C 0xB9ED la primera fila, a medias
+C 0xB9F0 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xB9F6 o entera
+C 0xB9F9 la primera fila de la celda
+C 0xB9FC el agujero en la tierra
+C 0xB9FF la celda que se pinta
+C 0xBA02 en la superficie?
+C 0xBA0B el agujero en la hierba
+C 0xBA0E el suelo de la celda
+C 0xBA12 la fila de debajo, 20 mas alla
+C 0xBA15 pasa de pagina
+C 0xBA19 la fila de debajo del suelo
+C 0xBA1D los lados
+C 0xBA20 y las filas
+C 0xBA2C con escalera, a medias
+C 0xBA2F cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBA35 o entera
+C 0xBA38 la primera fila de la celda
+C 0xBA3B el agujero en la tierra
+C 0xBA3E la celda que se pinta
+C 0xBA4A el agujero en la hierba
+C 0xBA4D el suelo de la celda
+C 0xBA51 la fila de debajo, 20 mas alla
+C 0xBA54 pasa de pagina
+C 0xBA58 la fila de debajo del suelo
+C 0xBA5D los lados
+C 0xBA60 y las filas
+C 0xBA64 y si hace falta, la escalera de debajo
+C 0xBA69 la celda que se pinta
+C 0xBA6E la superficie lleva los suyos
+C 0xBA72 el tercio
+C 0xBA74 el tercio
+C 0xBA78 y la altura
+C 0xBA7F los colores de la escalera
+C 0xBA84 60: ya estan
+C 0xBA87 si no estan, se cargan
+C 0xBA92 los tres huecos, a medias
+C 0xBA95 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBA9B o entera
+C 0xBA9E la primera fila de la celda
+C 0xBAA2 los lados
+C 0xBAA5 y las filas
+C 0xBAB0 la celda de la salida?
+C 0xBAB2 agua sin escalera
+C 0xBAB7 o con ella
+C 0xBABA cambia el fondo de la fila
+C 0xBAC2 la celda que se pinta
+C 0xBAC5 debajo de la catarata
+C 0xBAC9 un trozo sin olas
+C 0xBACC dos caracteres del agua
+C 0xBACF dos caracteres de la segunda fila
+C 0xBAD2 y estas filas
+C 0xBAD6 los lados
+C 0xBAD9 y las filas
+C 0xBAE4 la fila de olas se hace en la RAM
+C 0xBAE7 agua cayendo
+C 0xBAF0 los lados
+C 0xBAF3 y las filas
+C 0xBB0A las olas de este cuadro
+C 0xBB0D la tierra, al principio de las olas
+C 0xBB13 seis en blanco
+C 0xBB16 y en la segunda fila
+C 0xBB19 y seis de tierra
+C 0xBB1E a medias
+C 0xBB21 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBB27 o entera
+C 0xBB2A la primera fila de la celda
+C 0xBB2D los dos sprites, a la izquierda del todo
+C 0xBB2E su X
+C 0xBB33 su X
+C 0xBB37 donde caen los sprites
+C 0xBB3A los lados
+C 0xBB3D y las filas
+C 0xBB43 el tercio y la fila
+C 0xBB46 de direccion de nombres a puntos
+C 0xBB4A cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBB51 13 mas abajo
+C 0xBB55 la primera celda de la pantalla
+C 0xBB5A lo que ya se ha ido
+C 0xBB61 ocho puntos por fila
+C 0xBB63 los dos, a la misma altura
+C 0xBB66 la Y del otro trozo de orilla
+C 0xBB69 azul claro, como el agua
+C 0xBB6B su color
+C 0xBB6E su color
+C 0xBB71 la rampa de la orilla
+C 0xBB73 su dibujo
+C 0xBB78 su dibujo
+C 0xBB83 las olas de este cuadro
+C 0xBB86 la tierra, al final de las olas
+C 0xBB8C seis en blanco
+C 0xBB92 y seis de tierra
+C 0xBB97 a medias
+C 0xBB9A cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBBA0 o entera
+C 0xBBA3 los dos sprites, a la derecha del todo
+C 0xBBA8 su X
+C 0xBBAD su X
+C 0xBBB1 donde caen los sprites
+C 0xBBB4 los lados
+C 0xBBB7 y las filas
+C 0xBBCA el pozo junto a la catarata
+C 0xBBCD vacio
+C 0xBBD2 con su fondo
+C 0xBBD5 el suelo de la celda
+C 0xBBD9 los lados
+C 0xBBDC y las filas
+C 0xBBE5 los lados
+C 0xBBE8 y las filas
+C 0xBBED la escalera, si no esta
+C 0xBBF1 rojo oscuro sobre amarillo: tierra
+C 0xBBFC los lados
+C 0xBBFF y las filas
+C 0xBC04 la escalera, si no esta
+C 0xBC08 rojo oscuro sobre azul claro
+C 0xBC10 una fila mas abajo
+C 0xBC15 en el ultimo tercio, no
+C 0xBC17 no hay cuarto tercio
+C 0xBC1B la pagina de colores
+C 0xBC1E el caracter 1B
+C 0xBC2E hay pared en el piso de encima?
+C 0xBC32 la repisa a la izquierda
+C 0xBC37 las filas de la repisa a la derecha
+C 0xBC3D cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBC40 a medias
+C 0xBC44 o entera, 13 bytes mas alla
+C 0xBC46 pasa de pagina
+C 0xBC4A la primera fila de la celda
+C 0xBC4E los lados
+C 0xBC51 y las filas
+C 0xBC59 la celda que se pinta
+C 0xBC5C la primera fila del plano
+C 0xBC5E la copa de los arboles
+C 0xBC60 mas abajo de la superficie: el pozo
+C 0xBC65 la columna
+C 0xBC67 dos troncos separados
+C 0xBC6C en la 0 y la 7
+C 0xBC70 en las impares
+C 0xBC73 cuatro troncos juntos
+C 0xBC7A la primera fila, a medias
+C 0xBC7D cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBC83 o entera
+C 0xBC86 la primera fila de la celda
+C 0xBC89 el resto, 3D bytes mas alla
+C 0xBC8F los lados
+C 0xBC92 y las filas
+C 0xBC9F filas que ya no se ven
+C 0xBCA0 ocho puntos por fila
+C 0xBCA3 la fila, en puntos
+C 0xBCA4 de direccion de nombres a puntos
+C 0xBCAB lo mismo en puntos: 0, 2, 4 o 6
+C 0xBCAF lo que se ha ido por arriba
+C 0xBCB2 el chorro, arriba
+C 0xBCB7 el chorro, abajo
+C 0xBCBC la espuma, a la izquierda
+C 0xBCBF 1E mas abajo
+C 0xBCC1 la Y del otro trozo de orilla
+C 0xBCC4 azul claro
+C 0xBCC6 su color
+C 0xBCC9 su color
+C 0xBCCC en X = 8
+C 0xBCCE su X
+C 0xBCD1 su X
+C 0xBCD4 su X
+C 0xBCD9 su dibujo
+C 0xBCDE su dibujo
+C 0xBCE3 su dibujo
+C 0xBCE6 la espuma, blanca
+C 0xBCE8 su color
+C 0xBCEB su color
+C 0xBCF0 su dibujo
+C 0xBCF3 cuadros de juego
+C 0xBCF6 cambia cada dos cuadros
+C 0xBCFB los dos dibujos de la espuma
+C 0xBCFE cuatro bytes, dos dibujos
+C 0xBD02 el dibujo EC
+C 0xBD05 la espuma
+C 0xBD08 y el del chorro
+C 0xBD0B el chorro
+C 0xBD14 sin escalera
+C 0xBD17 cuartos de caracter bajados: 00, 40, 80 o C0
+C 0xBD1A en la altura 0 no asoma
+C 0xBD1D el tipo de la celda de encima
+C 0xBD22 tipo 2 o 3 encima: su escalera baja hasta aqui
+C 0xBD29 la escalera de la primera fila
+C 0xBD2D el dibujo de las olas, de 0 a 10
+C 0xBD31 lo que queda de la parada al morir
+C 0xBD34 parado al morir, el agua tambien
+C 0xBD37 cuadros de juego
+C 0xBD3A cada cuatro cuadros
+C 0xBD3E el sentido de las olas
+C 0xBD42 el dibujo de las olas, de 0 a 10
+C 0xBD46 en 0, hacia delante
+C 0xBD4A en 10, hacia atras
+C 0xBD51 el sentido de las olas
+C 0xBD54 el dibujo que toca
+C 0xBD57 dos bytes por dibujo
+C 0xBD5A DE = el dibujo
+C 0xBD60 32 caracteres
+C 0xBD64 cuantos caracteres
+C 0xBD68 la fila de arriba
+C 0xBD6B con la altura 0
+C 0xBD6E otra vez el mismo
+C 0xBD71 en las otras, los caracteres de 10 en adelante
+C 0xBD77 la segunda fila, tierra
+C 0xBD7B y la de abajo
+C 0xBD7E FD: fin de la fila
+C 0xBD81 el fin de la fila de olas
+C 0xBD84 donde empieza la celda en la tabla de nombres
+C 0xBD87 dos filas mas abajo
+C 0xBD8A el tercio
+C 0xBD8E el ultimo tercio se queda en el de en medio
+C 0xBD93 ocho paginas por tercio
+C 0xBD97 los colores de la escalera
+C 0xBD9C lee el color
+C 0xBD9F 60: ya estan
+C 0xBDA5 donde empieza la celda en la tabla de nombres
+C 0xBDAB una pagina mas alla: el agua
+C 0xBDB1 70: ya es agua
+C 0xBDB5 cinco caracteres
+C 0xBDB9 azul claro sobre transparente
+C 0xBDBB los cinco
+C 0xBDC2 y su pareja
+C 0xBDC6 y su pareja
+C 0xBDCB los dibujos, sin el bit de color
+C 0xBDCF de los que hay en el ultimo tercio
+C 0xBDD4 el mismo caracter
+C 0xBDD5 los dibujos del agua
+C 0xBDDC lo mismo en puntos: 0, 2, 4 o 6
+C 0xBDE1 el tercio, en paginas
+C 0xBDE3 ocho paginas por tercio
+C 0xBDE6 y la altura
+C 0xBDE7 la tabla de colores
+C 0xBDEB apagada, para escribir sin prisas
+C 0xBDEE los 16 KB
+C 0xBDF4 a cero
+C 0xBDF9 y a preparar lo demas
+C 0xBDFC registro 1 = 82: apagada, sin interrupcion
+C 0xBE02 registro 0 = 02: caracteres con color propio
+C 0xBE0E desde el registro 2
+C 0xBE10 la tabla de registros
+C 0xBE17 hasta el 7
+C 0xBE1A los seis
+C 0xBE23 HL = la VRAM
+C 0xBE28 un byte
+C 0xBE2A a la RAM
+C 0xBE2F hasta BC = 0
+C 0xBE33 HL = la VRAM
+C 0xBE34 listo para escribir
+C 0xBE38 un byte
+C 0xBE39 a la VRAM
+C 0xBE3E hasta BC = 0
+C 0xBE43 1BBF + 100: la letra del espacio en la BIOS
+C 0xBE46 a los caracteres 20 a 7F
+C 0xBE4E listo para escribir
+C 0xBE52 el byte bajo de la cuenta
+C 0xBE54 E = 0 son 256
+C 0xBE5C otra tanda de 256
+C 0xBE62 la primera cifra
+C 0xBE65 en la tabla de 1800
+C 0xBE6D y en la de 1C00
+C 0xBE70 seis cifras, C = 0 mientras sean ceros
+C 0xBE75 un cero
+C 0xBE78 los caracteres 35 a 3E son las cifras
+C 0xBE7A la pone
+C 0xBE7D la siguiente
+C 0xBE82 ya ha salido alguna?
+C 0xBE86 la ultima se pinta siempre
+C 0xBE88 las de delante, en blanco
+C 0xBE90 la cifra alta
+C 0xBE93 a la cifra baja
+C 0xBE97 la cifra baja
+C 0xBE9B los miles
+C 0xBE9E las unidades de millar
+C 0xBEA1 las decenas de millar, con lo que se lleve
+C 0xBEA7 las centenas de millar
+C 0xBEAF con lo que venga de la anterior
+C 0xBEB0 en decimal
+C 0xBEB4 una cifra por byte
+C 0xBEB6 acarreo si pasa de 9
+C 0xBEBA desde las unidades
+C 0xBEBD sin nada que restar aun
+C 0xBEBE unidades y decenas
+C 0xBEC1 centenas y millares
+C 0xBEC5 y las dos ultimas
+C 0xBECC menos que cero: las seis a cero
+C 0xBED7 la cifra de al lado, solo lo que se lleve
+C 0xBEDA con lo que se lleve la anterior
+C 0xBEDB en decimal
+C 0xBEDF una cifra por byte
+C 0xBEE1 acarreo si baja de cero
+C 0xBEE7 el trozo de la RAM
+C 0xBEEA cuantos bytes hay de repuesto
+C 0xBEEB su primer byte
+C 0xBEEC FD: esta vacio
+C 0xBEEF siguen los bytes de repuesto
+C 0xBEF2 si no, se saltan
+C 0xBEF7 la vuelta, detras de ellos
+C 0xBF03 aun no hay llamadas
+C 0xBF06 la pila, para salir desde dentro de una llamada
+C 0xBF0A la VRAM, lista
+C 0xBF0E listas que faltan
+C 0xBF13 fin de la lista
+C 0xBF17 vuelve
+C 0xBF1B adelanta
+C 0xBF1F llama por puntero
+C 0xBF23 trozo opcional
+C 0xBF27 llama
+C 0xBF2B salta
+C 0xBF2F repite
+C 0xBF33 de 1 a 128 bytes tal cual
+C 0xBF34 cuantos
+C 0xBF35 HL tambien adelanta, por si hay que recolocar
+C 0xBF3B con lo que haya que poner encima
+C 0xBF3C el puerto adelanta solo
+C 0xBF45 las veces, menos una
+C 0xBF48 con lo que haya que poner encima
+C 0xBF49 el mismo byte
+C 0xBF51 listas que faltan
+C 0xBF54 una lista menos
+C 0xBF55 la que sigue empieza donde acaba esta
+C 0xBF57 fuera, aunque haya llamadas a medias
+C 0xBF5C la vuelta, a la pila
+C 0xBF5D DE = a donde se llama
+C 0xBF62 la vuelta, en la pila, y HL como estaba
+C 0xBF63 directa
+C 0xBF67 FB: otro paso, por el puntero
+C 0xBF68 el puntero
+C 0xBF6B y lo que hay en el
+C 0xBF6D llamadas dentro de la lista
+C 0xBF70 una llamada mas adentro
+C 0xBF71 llamadas dentro de la lista
+C 0xBF76 llamadas dentro de la lista
+C 0xBF79 fuera de toda llamada, tambien es el fin
+C 0xBF7C una menos
+C 0xBF7D llamadas dentro de la lista
+C 0xBF80 donde se quedo
+C 0xBF84 tantos caracteres mas alla
+C 0xBF8A la VRAM, otra vez en su sitio
+C 0xBF90 la direccion nueva
+C 0xBF91 DE = la direccion nueva
+C 0xBF9F FF: fin de la lista
+C 0xBFA3 repite
+C 0xBFA7 tal cual
+C 0xBFAA con C encima
+C 0xBFAB uno a uno
+C 0xBFB4 las veces, menos una
+C 0xBFB8 el mismo
+C 0xBFC0 la lista que sigue
+C 0xBFC6 el byte bajo
+C 0xBFC9 bit 6: para escribir
+C 0xBFD2 el byte bajo
+C 0xBFD5 sin el bit 6: para leer
+C 0xBFDB el valor
+C 0xBFDE bit 7: es un registro
+D 0x8000 0x8024 cabecera  "AB" e INIT en 0x8027; lo demas, a cero
+D 0x8024 0x8027 gancho  jp interrupcion: los tres bytes que van a H.KEYI
+D 0x815E 0x815F resto_815E  Un pop hl suelto que no ejecuta nadie: el gancho entra un byte despues
+D 0x8389 0x840C nom_titulo  La pantalla del titulo, en caracteres (los de 80 en adelante)
+D 0x840C 0x8417 spr_titulo  Los dos sprites del titulo: el punto que retoca la A del logotipo y el de "Activision"
+D 0x8417 0x8420 spr_titulo_fin  Los mismos a mitad de cortina: se va el del logotipo grande
+D 0x849A 0x84BA dib_chorro  Dos sprites del chorro de la catarata
+D 0x84BA 0x84EA dib_espuma_1  La espuma, primer dibujo
+D 0x84EA 0x8518 dib_espuma_2  La espuma, segundo dibujo
+D 0x8518 0x851C tabla_espuma  Los dos dibujos de la espuma
+F 0x8518 w2
+D 0x851C 0x86ED car_fase_0  Caracteres de la altura 0: tierra, suelo y las listas de la hierba de la superficie
+D 0x86ED 0x875E car_fase_1  Caracteres dos puntos mas abajo
+D 0x875E 0x87C5 car_fase_2  Cuatro puntos mas abajo
+D 0x87C5 0x8834 car_fase_3  Seis puntos mas abajo
+D 0x8834 0x8933 dib_lados  Los dibujos de los lados: ocho de 32 bytes (el ultimo, 31), izquierdo y derecho por altura
+D 0x8933 0x8991 col_fase_0  Colores de la altura 0, y los de la superficie
+D 0x8991 0x89DB col_fase_1  Colores de la altura 1
+D 0x89DB 0x8A25 col_fase_2  Colores de la altura 2
+D 0x8A25 0x8A71 col_fase_3  Colores de la altura 3
+D 0x8A71 0x8A7E nom_activision  Donde va "Activision" en la ultima fila
+D 0x8A7E 0x8A95 col_activision  Sus colores: la raya de arco iris y blanco
+D 0x8A95 0x8AD9 dib_activision  Sus nueve caracteres
+D 0x8AD9 0x8B20 harry_anda_0  Harry, cinco pasos de andar: cabeza, cuerpo y piernas
+D 0x8B20 0x8B67 harry_anda_1  El segundo
+D 0x8B67 0x8BAF harry_anda_2  El tercero
+D 0x8BAF 0x8BF6 harry_anda_3  El cuarto
+D 0x8BF6 0x8C3E harry_anda_4  El quinto
+D 0x8C3E 0x8C7E harry_quieto  Harry quieto
+D 0x8C7E 0x8CB8 harry_escalera  Harry en la escalera
+D 0x8CB8 0x8CF4 harry_salta  Harry en el aire
+D 0x8CF4 0x8CFD harry_nada_cabeza  La cabeza nadando
+D 0x8CFD 0x8D12 harry_nada_0  Harry nada, cuatro cuerpos y otro mas
+D 0x8D12 0x8D29 harry_nada_1  El segundo
+D 0x8D29 0x8D3A harry_nada_2  El tercero
+D 0x8D3A 0x8D4B harry_nada_3  El cuarto
+D 0x8D4B 0x8D62 harry_nada_4  El quinto dibujo, que no entra en ningun paso
+D 0x8D62 0x8EEE dib_bichos  Los dibujos de los bichos, el oro, la cruz y la orilla
+D 0x8EEE 0x8F1A harry_globo_der  Harry colgado, a la derecha: cabeza y brazos
+D 0x8F1A 0x8F44 harry_globo_izq  Lo mismo a la izquierda
+D 0x8F44 0x8F54 tabla_harry  Los ocho dibujos de Harry
+F 0x8F44 w8
+D 0x8F54 0x8F74 sprites_de_entrada  Los sprites con que empieza la pantalla
+F 0x8F54 4
+D 0x8F74 0x8F84 harry_de_entrada  Harry al empezar: Y, X, dibujo y color
+F 0x8F74 4
+D 0x8F84 0x8FB1 dib_rata  La rata, dos dibujos
+D 0x8FB1 0x8FC2 piernas_nada_der_0  Las piernas nadando a la derecha
+D 0x8FC2 0x8FD1 piernas_nada_der_1  El otro dibujo
+D 0x8FD1 0x8FE2 piernas_nada_izq_0  A la izquierda
+D 0x8FE2 0x8FF1 piernas_nada_izq_1  El otro dibujo
+D 0x8FF1 0x8FFB tabla_nada  Los cuerpos nadando; la quinta entrada no la usa el paso, que va de 0 a 3
+F 0x8FF1 w5
+D 0x8FFB 0x9040 dib_quickclaw_1  Quickclaw, primer dibujo
+D 0x9040 0x9083 dib_quickclaw_2  Quickclaw, segundo dibujo
+D 0x9083 0x90A4 dib_diamante  El anillo del diamante
+D 0x90A4 0x90C5 dib_rhonda  Rhonda
+D 0x90C5 0x9113 dib_globo  El globo, su cesta de cuerdas y el cordel
+D 0x9113 0x9153 tabla_celdas  Por cada tipo de celda, sus filas y la rutina que la pinta
+F 0x9113 w2
+D 0x9153 0x9158 nom_vacia  Dos filas en blanco para la tabla de nombres
+D 0x9158 0x915C inicio_lados  Donde empiezan los lados de cada altura, contando desde su propio byte
+D 0x915C 0x9224 lados_pared  Los lados: por cada altura, cinco tiras del izquierdo y cinco del derecho, de cinco caracteres. La primera hace tambien de tira vacia
+F 0x915C 25
+D 0x9224 0x92C8 filas_entera  Filas de la celda de techo entero
+D 0x92C8 0x9362 filas_agujero  Filas de la celda con agujero
+D 0x9362 0x940F filas_escalera  Filas de la celda con escalera
+D 0x940F 0x948F filas_tres_huecos  Filas de la celda con tres huecos
+D 0x948F 0x9519 filas_repisa  Filas de la celda con repisa, a un lado y al otro
+D 0x9519 0x953A filas_bajo_agua  Filas de la tierra debajo del agua
+D 0x953A 0x955B filas_maciza  Filas de tierra maciza
+D 0x955B 0x95B1 filas_abierta  Filas del pozo
+D 0x95B1 0x95C6 filas_cielo  Filas de la copa de los arboles
+D 0x95C6 0x97EA filas_selva  Filas de la selva: dos variantes de troncos
+D 0x97EA 0x980B filas_chorro  Filas del chorro y su espuma
+D 0x980B 0x9894 filas_agua  Filas del agua
+D 0x9894 0x98BC filas_orilla_izq  Filas de la orilla izquierda
+D 0x98BC 0x9913 filas_orilla_der  Filas de la orilla derecha
+D 0x9913 0x999E olas_0  Los seis dibujos de las olas
+D 0x999E 0x99AA tabla_olas  Donde esta cada uno
+F 0x999E w6
+D 0x99AA 0x9A3B dib_fondos  Caracteres de los lados, el agua y la hierba
+D 0x9A3B 0x9A5C col_fondos  Sus colores
+D 0x9A5C 0x9B5C plano  EL PLANO: 32 filas de 8 celdas. Cifra alta, el objeto; cifra baja, el techo de la celda, que es el suelo de la de encima
+F 0x9A5C 8
+D 0x9B5C 0x9B7C paredes  Por cada fila, un bit por columna: pared a su derecha
+F 0x9B5C 8
+D 0x9E7D 0x9EA1 recortes  Cuantas lineas de cada trozo se ven, segun la altura dentro del hueco
+F 0x9E7D 2
+D 0xA168 0xA174 pasos_de_salida  Desde los peldanos 9 a 14: cuantos pasos y de cuantos puntos para salir de la escalera
+F 0xA168 2
+D 0xA209 0xA227 tabla_suelos  Lo que hace cada tipo de suelo, del 0 al 14. Falta el 15, que solo sale en la fila de los arboles
+F 0xA209 w5
+D 0xA408 0xA414 curva_del_salto  Lo que sube o baja en cada pareja de pasos
+D 0xA533 0xA543 tabla_mandos  De los cuatro bits del mando (cifra alta) y de las flechas (cifra baja) a 1 arriba, 2 derecha, 4 abajo, 8 izquierda
+D 0xA61D 0xA637 tabla_objetos  La rutina de cada clase de objeto, de 0 a 12
+F 0xA61D w13
+D 0xAA75 0xAA8D curva_de_vuelo  El vaiven: de 0 a 7 en 24 pasos
+F 0xAA75 12
+D 0xAC68 0xAC6E valores  Miles de puntos (BCD) de las clases 2 a 7: oro, oro, rata, Quickclaw, Rhonda y diamante
+D 0xAD6B 0xAD75 tabla_efectos  Los cinco efectos
+F 0xAD6B w5
+D 0xAD75 0xAD7D notas_del_salto  Los cuatro tonos del salto
+F 0xAD75 w4
+D 0xAF89 0xAFA7 tabla_melodias  Las tres voces de cada una de las cinco melodias
+F 0xAF89 w3
+D 0xAFA7 0xAFAB tiempos  Tics por golpe de redoble de las melodias 1 a 4
+D 0xAFAB 0xAFCB duraciones  Las ocho duraciones de cada melodia, en tics
+F 0xAFAB 8
+D 0xAFCB 0xAFCF inicio_ritmos  Donde empieza el ritmo de cada melodia
+D 0xAFCF 0xAFFF ritmos  Los golpes: E4 caja, C0 y C2 bombo, 00 nada y FF vuelta
+D 0xAFFF 0xB003 melodia_5  El silencio del final
+D 0xB003 0xB030 melodia_1_a  La melodia alegre, voz A
+D 0xB030 0xB047 melodia_2_a  La de andar, voz A
+D 0xB047 0xB06C melodia_3_a  La de volver a la cruz, voz A
+D 0xB06C 0xB0CF melodia_4_a  La del globo, voz A
+D 0xB0CF 0xB108 melodia_1_b  La alegre, voz B
+D 0xB108 0xB115 melodia_2_b  La de andar, voz B
+D 0xB115 0xB12A melodia_3_b  La de volver a la cruz, voz B
+D 0xB12A 0xB16D melodia_4_b  La del globo, voz B
+D 0xB16D 0xB1A0 melodia_1_c  La alegre, voz C
+D 0xB1A0 0xB1C9 melodia_2_c  La de andar, voz C
+D 0xB1C9 0xB1E8 melodia_3_c  La de volver a la cruz, voz C
+D 0xB1E8 0xB22B melodia_4_c  La del globo, voz C
+D 0xB22B 0xB283 tonos  Los tonos, de semitono en semitono
+F 0xB22B w12
+D 0xB334 0xB337 resto_B334  ld bc,07FF: otra entrada de la copia, que no llama nadie
+D 0xB355 0xB357 resto_B355  ld b,0B: otra entrada, que no llama nadie
+D 0xB3C8 0xB3EA orlas  Lo que entra por arriba al bajar los lados: 17 bytes de dibujo y 17 de color, con 33 de fin
+F 0xB3C8 17
+D 0xB4EE 0xB4FE tabla_hierba  Las listas de la superficie, dos por altura
+F 0xB4EE w4
+D 0xB4FE 0xB50E tabla_tierra  Las de la tierra de debajo
+F 0xB4FE w4
+D 0xB57C 0xB604 dib_escalera  Los colores y los dibujos de la escalera, en cuatro alturas
+D 0xB604 0xB60C tabla_escalera  Donde estan
+F 0xB604 w4
+D 0xB91F 0xB924 col_rampa  Colores de la rampa
+D 0xB924 0xB92C resto_B924  Ocho bytes detras del fin de la lista
+D 0xB95A 0xB962 bits  Un bit por columna
+D 0xB9D6 0xB9E6 tabla_superficie  Dibujos y colores de la superficie, por alturas
+F 0xB9D6 w4
+D 0xBAF8 0xBB04 fila_de_catarata  La fila de agua que cae
+D 0xBBBC 0xBBC7 fila_de_orilla  Los caracteres de la orilla
+D 0xBDD9 0xBDDC resto_BDD9  ld hl,(E04E): otra entrada, que no llama nadie
+D 0xBE1D 0xBE23 registros  Los valores de los registros 2 a 7: nombres en 1800, colores en 2000, patrones en 0000, sprites en 1B00 y 3800, borde transparente
+D 0xBFE4 0xC000 relleno  Lo que sobra: catorce 88, dos 99 y doce ceros
